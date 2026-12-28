@@ -233,12 +233,12 @@ const krw=(t,e)=>e.cur==='FX'?e.amt*(t.fx?.rate||0):e.amt;
 /* ---------- persistence ---------- */
 function localSave(){try{localStorage.setItem('tripbook',JSON.stringify(trips))}catch(e){}}
 function localLoad(){try{return JSON.parse(localStorage.getItem('tripbook')||'{}')||{}}catch(e){return{}}}
-function save(t){t.updated=Date.now();trips[t.id]=t;dirty.add(t.id);clearTimeout(timers[t.id]);timers[t.id]=setTimeout(()=>flush(t.id),500);render()}
+function save(t){t.updated=Date.now();trips[t.id]=t;if(mode!=='db'){localSave();render();return}dirty.add(t.id);clearTimeout(timers[t.id]);timers[t.id]=setTimeout(()=>flush(t.id),500);render()}
 async function flush(id){if(busy[id]){again[id]=true;return}busy[id]=true;
  try{if(mode==='db'){if(trips[id])await db.doc('trips/'+id).set(JSON.parse(JSON.stringify(trips[id])));else await db.doc('trips/'+id).delete()}else localSave()}
  catch(e){toast(e?.code==='quota_exceeded'?'저장 공간이 가득 찼어요. 오래된 여행을 지워 주세요.':e?.code==='invalid_argument'?'이 화면에서는 저장 권한이 없어요(보기 전용).':'저장에 실패했어요. 잠시 후 다시 시도하세요.')}
  busy[id]=false;if(again[id]){again[id]=false;return flush(id)}dirty.delete(id)}
-function removeTrip(id){delete trips[id];dirty.add(id);flush(id);cur=Object.keys(trips)[0]||null;try{localStorage.setItem('tripbook.cur',cur||'')}catch(e){}render()}
+function removeTrip(id){delete trips[id];localSave();cur=Object.keys(trips)[0]||null;try{localStorage.setItem('tripbook.cur',cur||'')}catch(e){}render()}
 
 /* ---------- pass header ---------- */
 function renderPass(){const t=T();const sel=$('#tripSel');
