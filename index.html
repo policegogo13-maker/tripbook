@@ -14,6 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="world.js"></script>
+<script src="places.js"></script>
+<script src="geo.js"></script>
 <style>
 /* VOICE everyday travel tool, calm and exact
    IDEA an airmail boarding pass: the trip header is the ticket, tabs are its stub
@@ -168,6 +171,33 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
 @media(prefers-reduced-motion:reduce){.stk>i{animation:none!important}.spin{animation:none}#toast{transition:none}}
 @media(max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--line)}.stub::before,.stub::after{display:none}.cols{grid-template-columns:1fr}.main{padding:18px}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;text-align:left}.it{grid-template-columns:3.8em minmax(0,1fr) auto}.tm{font-size:17px}.bar{grid-template-columns:5.5em minmax(0,1fr) 6.5em;font-size:14px}.xfer{grid-template-columns:1fr auto}.xfer .ar{display:none}}
+/* 세계 지도 첫 화면 */
+:root{--sea:light-dark(#e6edf8,#121a28);--land:light-dark(#cfd5de,#363e4d);--vis:light-dark(#1f4fbf,#5b8cff);--plan:light-dark(#f0a020,#e8a73a)}
+body.home #pass,body.home #tabs,body.home #decoBtn,body.home #editTrip,body.home #homeBtn{display:none!important}
+.wmap{width:100%;height:min(62vh,540px);display:block;touch-action:none;border-radius:14px;background:var(--sea);cursor:grab;user-select:none;-webkit-user-select:none}
+.wmap .sea{fill:var(--sea)}.wmap .land{fill:var(--land);stroke:var(--bg);stroke-width:.6px;vector-effect:non-scaling-stroke;cursor:pointer}
+.wmap .land.on{stroke:var(--bg)}.wmap .land.sel{stroke:var(--red);stroke-width:2px}
+.pin{cursor:pointer}.pin .hit{fill:transparent}.pin path{stroke:#fff;stroke-width:1.2px;vector-effect:non-scaling-stroke}.pn{font-size:7px;font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:2px}
+.mapbox{position:relative;margin:10px 0}.mapbox .zm{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.mapbox .zm button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:22px;font-weight:800;cursor:pointer}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:12px}
+.tcard{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--card);cursor:pointer;min-height:88px}
+.tcard:hover,.tcard.hl{border-color:var(--blueT)}.tcard .th{width:64px;height:64px;border-radius:10px;background:var(--panel) center/cover;display:grid;place-items:center;font-size:30px}
+.tcard b{display:block;font-size:16px}.tcard .st{font-size:13px;font-weight:800}
+.mini .wmap{height:220px}
+.sugg{display:grid;gap:4px;margin-top:4px}.sugg button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer}
+.ccchips{display:flex;flex-wrap:wrap;gap:6px}.ccchips button{border:1px solid var(--blueT);background:color-mix(in srgb,var(--blueT) 12%,var(--card));border-radius:999px;padding:5px 12px;min-height:36px;cursor:pointer;font-weight:600}
+/* 여행지 정보·가볼 곳 */
+.info{border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;background:var(--card)}
+.info h3{margin:0 0 12px;font-size:21px}.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px;margin:0}.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0}
+.wx{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(78px,1fr);gap:8px;overflow-x:auto;padding-bottom:6px}.wx div{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:13px;background:var(--card)}.wx div.on{border-color:var(--blueT);background:color-mix(in srgb,var(--blueT) 10%,var(--card))}.wx .e{font-size:26px;display:block}
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:12px}
+.spot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card);display:grid;gap:6px;align-content:start}
+.spot .sh{display:flex;gap:8px;align-items:baseline;justify-content:space-between}.spot b{font-size:17px}.spot p{margin:0;font-size:15px}
+.tchip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--panel);color:var(--mute);white-space:nowrap}
+.sacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.sacts .btn,.sacts a.btn{min-height:36px;padding:5px 10px;font-size:14px;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.sacts .btn[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.imtbl td{padding:4px 6px;vertical-align:top}.imtbl select,.imtbl input{min-height:36px;padding:4px 6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -175,6 +205,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
   <div class="top">
     <span style="background:#fff;color:#1f4fbf;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap">주희 프로젝트</span>
     <select id="tripSel" aria-label="여행 선택"></select>
+    <button class="ghost" id="homeBtn">🌍 지도</button>
     <span class="sp"></span>
     <button class="ghost" id="instBtn" style="display:none;background:#fff;color:#1f4fbf;font-weight:800;border-color:#fff">앱으로 설치</button>
     <button class="ghost" id="newTrip">+ 새 여행</button>
@@ -187,11 +218,16 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
   <a href="#plan" data-t="plan">일정</a>
   <a href="#ledger" data-t="ledger">가계부</a>
   <a href="#settle" data-t="settle">1/n 정산</a>
+  <a href="#info" data-t="info">여행지 정보</a>
+  <a href="#spots" data-t="spots">가볼 곳·맛집</a>
   <a href="#ai" data-t="ai">일정 추천</a>
   <a href="#export" data-t="export">내보내기</a>
 </nav>
 <main class="wrap">
+  <section id="s-home"></section>
   <section id="s-plan"></section>
+  <section id="s-info"></section>
+  <section id="s-spots"></section>
   <section id="s-ledger"></section>
   <section id="s-settle"></section>
   <section id="s-ai">
@@ -255,7 +291,7 @@ const WD='일월화수목금토';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const won=n=>Math.round(n||0).toLocaleString('ko-KR')+'원';
+let BASE='KRW';const won=n=>TB.fmtMoney(n,BASE);const baseOf=t=>t?.base||'KRW';const baseLbl=b=>b==='KRW'?'원':b;
 const pd=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ds(new Date());
@@ -269,17 +305,19 @@ function days(t){const out=[];if(!t.start||!t.end)return out;let d=pd(t.start);c
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2400)}
 function T(){return trips[cur]}
 
-function blankTrip(){const s=new Date();s.setDate(s.getDate()+14);const e=new Date(s);e.setDate(e.getDate()+2);return{id:'t'+uid(),name:'새 여행',dest:'',start:ds(s),end:ds(e),members:['나'],budget:0,fx:{code:'',rate:0},days:{},ex:[],created:Date.now()}}
+function blankTrip(){const s=new Date();s.setDate(s.getDate()+14);const e=new Date(s);e.setDate(e.getDate()+2);return{id:'t'+uid(),name:'새 여행',dest:'',start:ds(s),end:ds(e),members:['나'],budget:0,fx:{code:'',rate:0},base:'KRW',cc:[],days:{},ex:[],wish:[],created:Date.now()}}
 function sampleTrip(){const t=blankTrip();const s=pd(t.start);const d=i=>{const x=new Date(s);x.setDate(x.getDate()+i);return ds(x)};
-Object.assign(t,{name:'오사카 겨울 여행 (예시)',dest:'오사카',end:d(3),members:['나','민수','지원','하늘'],budget:3000000,fx:{code:'JPY',rate:9.2}});
+Object.assign(t,{name:'오사카 겨울 여행 (예시)',dest:'오사카',cc:['JP'],city:'osaka',loc:{lat:34.6937,lon:135.5023},end:d(3),members:['나','민수','지원','하늘'],budget:3000000,fx:{code:'JPY',rate:9.2}});
 t.days={[d(0)]:[{id:uid(),time:'10:30',title:'간사이공항 도착',place:'KIX 1터미널',note:'라피트 4매 미리 구매'},{id:uid(),time:'13:00',title:'호텔 체크인·짐 맡기기',place:'난바',note:''},{id:uid(),time:'15:00',title:'도톤보리 산책',place:'도톤보리',note:'글리코 간판 사진'},{id:uid(),time:'19:00',title:'오코노미야키 저녁',place:'미즈노',note:'웨이팅 30분 예상'}],
 [d(1)]:[{id:uid(),time:'09:00',title:'오사카성 공원',place:'오사카성',note:'천수각 입장권'},{id:uid(),time:'12:30',title:'구로몬 시장 점심',place:'구로몬 시장',note:''},{id:uid(),time:'16:00',title:'우메다 공중정원 야경',place:'우메다 스카이빌딩',note:'일몰 16:50'}],
 [d(2)]:[{id:uid(),time:'09:30',title:'교토 당일치기',place:'후시미 이나리',note:'한큐선 이용'},{id:uid(),time:'14:00',title:'기요미즈데라',place:'교토',note:''}],
 [d(3)]:[{id:uid(),time:'11:00',title:'체크아웃·쇼핑',place:'신사이바시',note:''},{id:uid(),time:'15:30',title:'공항 이동',place:'KIX',note:''}]};
-const M=t.members;const ex=(i,title,cat,amt,cur,payer,split)=>({id:uid(),date:d(i),title,cat,amt,cur,payer,split:split||M.slice(),created:Date.now()});
+const M=t.members;const ex=(i,title,cat,amt,cur,payer,split)=>({id:uid(),date:d(i),title,cat,amt,cur,payer,split:split||M.slice(),created:Date.now(),...(cur==='FX'?{rate:9.2,code:'JPY'}:{})});
 t.ex=[ex(0,'항공권 4인','교통',1180000,'KRW','나'),ex(0,'호텔 3박','숙박',96000,'FX','하늘'),ex(0,'라피트 왕복','교통',10400,'FX','민수'),ex(0,'오코노미야키','식비',8800,'FX','지원'),ex(1,'오사카성 입장','관광·입장',2400,'FX','나'),ex(1,'구로몬 시장','식비',7600,'FX','하늘'),ex(1,'공중정원 전망대','관광·입장',6000,'FX','민수'),ex(2,'교토 교통','교통',4400,'FX','지원'),ex(2,'말차 디저트','카페·간식',3200,'FX','하늘',['하늘','지원']),ex(3,'드럭스토어','쇼핑',15000,'FX','나',['나','민수'])];
 return t}
-const krw=(t,e)=>e.cur==='FX'?e.amt*(t.fx?.rate||0):e.amt;
+/* 기준 통화로 바꾼 금액. 외화(FX)는 기록할 때의 환율(e.rate)을 그대로 씁니다. */
+const krw=(t,e)=>{const b=baseOf(t);if(e.cur==='FX'){if(e.code&&e.code!==t.fx?.code)return e.code===b?e.amt:e.amt*(t.xr?.[e.code]||0);return e.amt*(e.rate||t.fx?.rate||0)}const c=e.cur||'KRW';return c===b?e.amt:e.amt*(t.xr?.[c]||0)};
+const fxLine=t=>t.fx?.code?`1 ${esc(t.fx.code)} = ${TB.rateTxt(t.fx.rate,baseOf(t))}${t.fx.at?' ('+esc(t.fx.at.slice(5).replace('-','/'))+' 기준)':''}`:'';
 
 /* ---------- persistence ---------- */
 function localSave(){try{localStorage.setItem('tripbook',JSON.stringify(trips))}catch(e){}}
@@ -304,41 +342,43 @@ function renderPass(){const t=T();const sel=$('#tripSel');
  $('#pass').innerHTML=`<div class="main">
   <div class="route"><div><div class="lab">서울 출발</div><div style="font-size:22px;font-weight:800;color:var(--mute)">SEL</div></div>
    <div class="plane"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
-   <div><div class="lab">도착</div><h1>${esc(t.dest||t.name)}</h1></div></div>
+   <div><div class="lab">도착${(t.cc||[]).length?' · '+(t.cc||[]).map(c=>TB.flag(c)+' '+esc(TB.ctryName(c))).join(', '):''}</div><h1>${esc(t.dest||t.name)}</h1></div></div>
   <div class="meta"><div><span class="lab">여행</span><b>${esc(t.name)}</b></div><div><span class="lab">일정</span><b>${D.length?fmtD(t.start)+' – '+fmtD(t.end):'날짜 미정'}</b></div><div><span class="lab">기간</span><b>${D.length?(D.length-1)+'박 '+D.length+'일':'-'}</b></div><div><span class="lab">상태</span><b class="dday" style="font-size:20px">${esc(dd)}</b></div></div>
   <div class="crew">${t.members.map(m=>`<span class="chip"><i class="dot" style="background:${pcol(t,m)}"></i>${esc(m)}</span>`).join('')}</div></div>
  <div class="stub"><div class="lab">총 지출 · ${t.members.length}명</div><div class="big">${won(tot)}</div>
   <div class="lab">1인당 <b style="color:var(--ink)">${won(per)}</b></div>
   ${t.budget?`<div class="meter${tot>t.budget?' over':''}"><i style="width:${pct}%"></i></div><div class="lab">예산 ${won(t.budget)} 중 ${Math.round(tot/t.budget*100)}% · ${tot>t.budget?'<span class="neg">'+won(tot-t.budget)+' 초과</span>':'남은 돈 '+won(t.budget-tot)}</div>`:'<div class="lab">예산을 정하면 남은 금액을 보여 드려요.</div>'}
-  ${t.fx?.code?`<div class="lab">환율 1 ${esc(t.fx.code)} = ${esc(t.fx.rate)}원</div>`:''}</div>`}
+  ${t.fx?.code?`<div class="lab">환율 ${fxLine(t)}</div>`:''}</div>`}
 
 /* ---------- plan ---------- */
 function renderPlan(){const t=T(),el=$('#s-plan');if(!t){el.innerHTML='';return}
  const D=days(t);const extra=Object.keys(t.days||{}).filter(k=>!D.includes(k)&&(t.days[k]||[]).length).sort();
- el.innerHTML=`<h2>날짜별 일정</h2><p class="sub">일정을 누르면 고칠 수 있어요. 그날 쓴 돈도 함께 보입니다.</p>`+
+ el.innerHTML=`<h2>날짜별 일정</h2><p class="sub">일정을 누르면 고칠 수 있어요. 그날 쓴 돈도 함께 보입니다.</p><div class="acts" style="justify-content:flex-start;margin:-4px 0 16px"><button class="btn" id="imBtn">📥 이미 짠 일정 가져오기 (엑셀·붙여넣기)</button></div>`+
  [...D,...extra].map((d,i)=>{const items=(t.days[d]||[]).slice().sort((a,b)=>String(a.time).localeCompare(String(b.time)));const sp=t.ex.filter(e=>e.date===d).reduce((s,e)=>s+krw(t,e),0);
   return `<div class="day"><div class="dh"><h3>${D.includes(d)?(i+1)+'일차':'기타'} · ${fmtD(d)}</h3><span class="lab">${sp?'지출 '+won(sp):''}</span><span class="sp"></span><button class="btn sm" data-add="${d}">+ 일정 추가</button></div>
   ${items.length?items.map(x=>`<div class="it"><div class="tm">${esc(x.time||'--:--')}</div><div><div class="t">${esc(x.title)}</div><div class="n">${esc([x.place,x.note].filter(Boolean).join(' · '))}</div></div><div><button class="icon" data-edit="${d}|${esc(x.id)}" aria-label="수정">✎</button></div></div>`).join(''):'<div class="empty">아직 일정이 없어요. ‘일정 추천’ 탭에서 제안을 받아 볼 수도 있어요.</div>'}</div>`}).join('');
- el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.add));
+ $('#imBtn').onclick=importDlg;el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>itemDlg(b.dataset.add));
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const [d,id]=b.dataset.edit.split('|');itemDlg(d,id)})}
 
 /* ---------- ledger ---------- */
 function expFormHTML(t,e){const D=days(t);const date=e?.date||(D.includes(today())?today():D[0]||today());
  return `<div class="row"><label class="l">날짜<input type="date" id="eDate" value="${esc(date)}" required></label><label class="l">분류<select id="eCat">${CATS.map(([c])=>`<option${e?.cat===c?' selected':''}>${c}</option>`).join('')}</select></label></div>
  <label class="l">내용<input id="eTitle" value="${esc(e?.title||'')}" placeholder="예: 저녁 식사" required></label>
- <div class="row"><label class="l">금액<span class="amt"><input id="eAmt" type="number" inputmode="decimal" min="0" step="any" value="${e?esc(e.amt):''}" placeholder="0" required><select id="eCur" aria-label="통화"><option value="KRW">원</option>${t.fx?.code?`<option value="FX"${e?.cur==='FX'?' selected':''}>${esc(t.fx.code)}</option>`:''}</select></span></label>
+ <div class="row"><label class="l">금액<span class="amt"><input id="eAmt" type="number" inputmode="decimal" min="0" step="any" value="${e?esc(e.amt):''}" placeholder="0" required><select id="eCur" aria-label="통화"><option value="${baseOf(t)}">${baseLbl(baseOf(t))}</option>${e&&e.cur!=='FX'&&(e.cur||'KRW')!==baseOf(t)?`<option value="${esc(e.cur||'KRW')}" selected>${esc(baseLbl(e.cur||'KRW'))}</option>`:''}${t.fx?.code||e?.cur==='FX'?`<option value="FX"${e?.cur==='FX'?' selected':''}>${esc(e?.cur==='FX'&&e.code?e.code:t.fx.code)}</option>`:''}</select></span></label>
  <label class="l">결제한 사람<select id="ePayer">${t.members.map(m=>`<option${e?.payer===m?' selected':''}>${esc(m)}</option>`).join('')}</select></label></div>
  <div class="lab">나눌 사람 (1/n)</div><div class="picks" id="eSplit">${t.members.map(m=>`<label><input type="checkbox" value="${esc(m)}"${!e||e.split.includes(m)?' checked':''}>${esc(m)}</label>`).join('')}</div>
+ <label class="l" id="eRateL" style="display:none">적용 환율 (1 ${esc(e?.code||t.fx?.code||'')} = ? ${esc(baseLbl(baseOf(t)))})<input id="eRate" type="number" inputmode="decimal" step="any" min="0" value="${esc(e?.cur==='FX'?(e.rate||t.fx?.rate||''):(t.fx?.rate||''))}"></label>
  <p class="note" id="eConv"></p>`}
 function readExp(t,root,old){const split=[...root.querySelectorAll('#eSplit input:checked')].map(i=>i.value);
  const amt=parseFloat(root.querySelector('#eAmt').value);if(!(amt>0)){toast('금액을 입력하세요');return null}if(!split.length){toast('나눌 사람을 한 명 이상 고르세요');return null}
- return{...(old||{id:uid(),created:Date.now()}),date:root.querySelector('#eDate').value,cat:root.querySelector('#eCat').value,title:root.querySelector('#eTitle').value.trim()||'지출',amt,cur:root.querySelector('#eCur').value,payer:root.querySelector('#ePayer').value,split}}
-function wireConv(t,root){const f=()=>{const a=parseFloat(root.querySelector('#eAmt').value)||0,c=root.querySelector('#eCur').value,sp=root.querySelectorAll('#eSplit input:checked').length;const k=c==='FX'?a*(t.fx.rate||0):a;root.querySelector('#eConv').textContent=a?(c==='FX'?`≈ ${won(k)} · `:'')+(sp?`1인 ${won(k/sp)} (${sp}명)`:''):''};root.addEventListener('input',f);root.addEventListener('change',f);f()}
+ const cur=root.querySelector('#eCur').value;const o={...(old||{id:uid(),created:Date.now()}),date:root.querySelector('#eDate').value,cat:root.querySelector('#eCat').value,title:root.querySelector('#eTitle').value.trim()||'지출',amt,cur,payer:root.querySelector('#ePayer').value,split};
+ if(cur==='FX'){o.rate=parseFloat(root.querySelector('#eRate').value)||t.fx?.rate||0;o.code=(old?.cur==='FX'&&old.code)||t.fx?.code||''}else{delete o.rate;delete o.code}return o}
+function wireConv(t,root){const f=()=>{const a=parseFloat(root.querySelector('#eAmt').value)||0,c=root.querySelector('#eCur').value,sp=root.querySelectorAll('#eSplit input:checked').length;root.querySelector('#eRateL').style.display=c==='FX'?'':'none';const k=c==='FX'?a*(parseFloat(root.querySelector('#eRate').value)||0):c===baseOf(t)?a:a*(t.xr?.[c]||0);root.querySelector('#eConv').textContent=a?(c==='FX'?`≈ ${won(k)} · `:'')+(sp?`1인 ${won(k/sp)} (${sp}명)`:''):''};root.addEventListener('input',f);root.addEventListener('change',f);f()}
 function renderLedger(){const t=T(),el=$('#s-ledger');if(!t){el.innerHTML='';return}
  const tot=t.ex.reduce((s,e)=>s+krw(t,e),0);const by=CATS.map(([c,col])=>[c,col,t.ex.filter(e=>e.cat===c).reduce((s,e)=>s+krw(t,e),0)]).filter(x=>x[2]>0).sort((a,b)=>b[2]-a[2]);const mx=by[0]?.[2]||1;
  const list=t.ex.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.created||0)-(a.created||0));
- el.innerHTML=`<div class="cols"><div><h2>지출 내역</h2><p class="sub">${t.ex.length}건 · 합계 ${won(tot)}${t.fx?.code?` · 외화는 1 ${esc(t.fx.code)} = ${esc(t.fx.rate)}원으로 환산`:''}</p>
- ${list.length?`<div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>내용</th><th>결제</th><th>나눔</th><th class="num">금액</th></tr></thead><tbody>${list.map(e=>`<tr class="click" data-e="${esc(e.id)}"><td data-l="날짜">${esc(fmtD(e.date))}</td><td data-l="내용"><span class="dot" style="display:inline-block;background:${CC[e.cat]||'#888'}"></span> ${esc(e.title)} <span class="note">${esc(e.cat)}</span></td><td data-l="결제">${esc(e.payer)}</td><td data-l="나눔">${e.split.length===t.members.length?'전원':esc(e.split.join(', '))}</td><td data-l="금액" class="num"><b>${won(krw(t,e))}</b>${e.cur==='FX'?`<div class="note">${esc(e.amt.toLocaleString())} ${esc(t.fx.code)}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 기록이 없어요. 오른쪽에서 첫 지출을 적어 보세요.</p>'}
+ el.innerHTML=`<div class="cols"><div><h2>지출 내역</h2><p class="sub">${t.ex.length}건 · 합계 ${won(tot)}${t.fx?.code?` · 외화는 기록할 때의 환율로 환산 (지금 ${fxLine(t)})`:''}</p>
+ ${list.length?`<div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>내용</th><th>결제</th><th>나눔</th><th class="num">금액</th></tr></thead><tbody>${list.map(e=>`<tr class="click" data-e="${esc(e.id)}"><td data-l="날짜">${esc(fmtD(e.date))}</td><td data-l="내용"><span class="dot" style="display:inline-block;background:${CC[e.cat]||'#888'}"></span> ${esc(e.title)} <span class="note">${esc(e.cat)}</span></td><td data-l="결제">${esc(e.payer)}</td><td data-l="나눔">${e.split.length===t.members.length?'전원':esc(e.split.join(', '))}</td><td data-l="금액" class="num"><b>${won(krw(t,e))}</b>${e.cur==='FX'?`<div class="note">${esc(e.amt.toLocaleString())} ${esc(e.code||t.fx.code)}</div>`:(e.cur||'KRW')!==baseOf(t)?`<div class="note">${esc(TB.fmtMoney(e.amt,e.cur||'KRW'))}</div>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 기록이 없어요. 오른쪽에서 첫 지출을 적어 보세요.</p>'}
  ${by.length?`<h2 style="margin-top:30px">분류별 지출</h2><p class="sub">가장 많이 쓴 곳: ${esc(by[0][0])} (${Math.round(by[0][2]/tot*100)}%)</p><div class="bars">${by.map(([c,col,v])=>`<div class="bar"><span>${c}</span><span class="tr"><i style="width:${v/mx*100}%;background:${col}"></i></span><span class="num">${won(v)}</span></div>`).join('')}</div>`:''}</div>
  <form class="f panel" id="addExp" style="position:sticky;top:64px"><b style="font-size:18px">지출 기록</b>${expFormHTML(t)}<button class="btn pri" type="submit">기록하기</button></form></div>`;
  const f=$('#addExp');wireConv(t,f);f.onsubmit=ev=>{ev.preventDefault();const e=readExp(t,f);if(!e)return;t.ex.push(e);save(t);toast('기록했어요: '+e.title+' '+won(krw(t,e)))};
@@ -349,15 +389,15 @@ function settle(t,unit){const paid={},owe={};t.members.forEach(m=>{paid[m]=0;owe
  for(const e of t.ex){const k=krw(t,e);if(paid[e.payer]===undefined){paid[e.payer]=0;owe[e.payer]=0}paid[e.payer]+=k;const sp=e.split.filter(m=>m in owe);const n=sp.length||1;(sp.length?sp:[e.payer]).forEach(m=>owe[m]+=k/n)}
  const ppl=Object.keys(paid).map(m=>({m,paid:paid[m],owe:owe[m],net:paid[m]-owe[m]}));
  const cr=ppl.filter(p=>p.net>0.5).map(p=>({...p,r:p.net})).sort((a,b)=>b.r-a.r),de=ppl.filter(p=>p.net<-0.5).map(p=>({...p,r:-p.net})).sort((a,b)=>b.r-a.r);const tx=[];
- let i=0,j=0;while(i<de.length&&j<cr.length){const a=Math.min(de[i].r,cr[j].r);const amt=Math.round(a/unit)*unit;if(amt>0)tx.push({from:de[i].m,to:cr[j].m,amt});de[i].r-=a;cr[j].r-=a;if(de[i].r<0.5)i++;if(cr[j].r<0.5)j++}
+ let i=0,j=0;while(i<de.length&&j<cr.length){const a=Math.min(de[i].r,cr[j].r);const amt=+(Math.round(a/unit)*unit).toFixed(2);if(amt>0)tx.push({from:de[i].m,to:cr[j].m,amt});de[i].r-=a;cr[j].r-=a;if(de[i].r<0.5)i++;if(cr[j].r<0.5)j++}
  return{ppl,tx}}
 function settleText(t,unit){const {ppl,tx}=settle(t,unit);const tot=t.ex.reduce((s,e)=>s+krw(t,e),0);
  return `[${t.name}] 정산\n총 지출 ${won(tot)} / ${t.members.length}명\n\n`+ppl.map(p=>`${p.m}: 낸 돈 ${won(p.paid)}, 부담 ${won(p.owe)} → ${p.net>=0?'받을 돈 '+won(p.net):'보낼 돈 '+won(-p.net)}`).join('\n')+`\n\n송금\n`+(tx.length?tx.map(x=>`${x.from} → ${x.to} ${won(x.amt)}`).join('\n'):'보낼 돈 없음')}
-let unit=10;
-function renderSettle(){const t=T(),el=$('#s-settle');if(!t){el.innerHTML='';return}const {ppl,tx}=settle(t,unit);
+let unit=10;const units=()=>TB.ZD.has(BASE)?[1,10,100,1000]:[0.01,0.1,1,10];
+function renderSettle(){const t=T(),el=$('#s-settle');if(!t){el.innerHTML='';return}if(!units().includes(unit))unit=units()[TB.ZD.has(BASE)?1:0];const {ppl,tx}=settle(t,unit);
  el.innerHTML=`<div class="cols"><div><h2>${tx.length?tx.length+'번만 보내면 정산 끝':'정산할 금액이 없어요'}</h2><p class="sub">각자 나눌 사람으로 고른 지출만 1/n 합니다. 송금 횟수가 가장 적도록 묶었어요.</p>
  ${tx.map(x=>`<div class="xfer"><span class="who"><i class="dot" style="display:inline-block;background:${pcol(t,x.from)}"></i> ${esc(x.from)}</span><span class="ar">→</span><span class="who"><i class="dot" style="display:inline-block;background:${pcol(t,x.to)}"></i> ${esc(x.to)}</span><span class="m">${won(x.amt)}</span></div>`).join('')}
- <div class="acts" style="justify-content:flex-start;margin-top:12px"><label class="l" style="grid-template-columns:auto auto;align-items:center;gap:8px">단위<select id="unit">${[1,10,100,1000].map(u=>`<option value="${u}"${u===unit?' selected':''}>${u.toLocaleString()}원</option>`).join('')}</select></label><button class="btn" id="cpS">정산 결과 복사 (카톡용)</button></div></div>
+ <div class="acts" style="justify-content:flex-start;margin-top:12px"><label class="l" style="grid-template-columns:auto auto;align-items:center;gap:8px">단위<select id="unit">${units().map(u=>`<option value="${u}"${u===unit?' selected':''}>${won(u)}</option>`).join('')}</select></label><button class="btn" id="cpS">정산 결과 복사 (카톡용)</button></div></div>
  <div><h2>사람별</h2><p class="sub">낸 돈 − 부담할 돈 = 받을(+) / 보낼(−) 돈</p><div class="scroll"><table><thead><tr><th>이름</th><th class="num">낸 돈</th><th class="num">부담</th><th class="num">차액</th></tr></thead><tbody>${ppl.map(p=>`<tr><td><i class="dot" style="display:inline-block;background:${pcol(t,p.m)}"></i> ${esc(p.m)}</td><td class="num">${won(p.paid)}</td><td class="num">${won(p.owe)}</td><td class="num ${p.net>0.5?'pos':p.net<-0.5?'neg':''}">${p.net>0.5?'+':''}${won(p.net)}</td></tr>`).join('')}</tbody></table></div></div></div>`;
  $('#unit').onchange=e=>{unit=+e.target.value;renderSettle()};$('#cpS').onclick=()=>copy(settleText(t,unit),'정산 결과')}
 
@@ -376,7 +416,7 @@ $('#aiForm').onsubmit=async ev=>{ev.preventDefault();const t=T();if(!t)return;co
  const style=[...document.querySelectorAll('#aiStyle input:checked')].map(i=>i.value);
  const have=D.map((d,i)=>`${i+1}일차(${d}): `+((t.days[d]||[]).map(x=>x.time+' '+x.title).join(', ')||'없음')).join('\n');
  const prompt=`당신은 한국인 여행자를 위한 여행 플래너입니다. 아래 조건으로 날짜별 일정을 추천하세요.
-여행지: ${t.dest||t.name}
+여행지: ${t.dest||t.name}${(t.cc||[]).length?' ('+t.cc.map(TB.ctryName).join(', ')+')':''}
 기간: ${t.start} ~ ${t.end} (${D.length}일, 시작 요일 ${WD[pd(t.start).getDay()]})
 인원: ${t.members.length}명
 스타일: ${style.join(', ')||'무관'}
@@ -397,8 +437,8 @@ $('#aiLoad').onclick=()=>{const t=T();const D=t?days(t):[];const raw=$('#aiPaste
 /* ---------- export ---------- */
 const csv=rows=>'﻿'+rows.map(r=>r.map(v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(',')).join('\r\n');
 const fname=(t,s)=>(t.name||'여행').replace(/[\\/:*?"<>|]/g,'').slice(0,40)+'_'+s;
-function ledgerCSV(t){return csv([['날짜','분류','내용','결제자','나눈 사람','인원','통화','현지금액','원화금액','1인 부담'],...t.ex.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>{const k=Math.round(krw(t,e));return[e.date,e.cat,e.title,e.payer,e.split.join(' '),e.split.length,e.cur==='FX'?t.fx.code:'KRW',e.cur==='FX'?e.amt:'',k,Math.round(k/e.split.length)]})])}
-function settleCSV(t){const {ppl,tx}=settle(t,unit);return csv([['이름','낸 돈','부담할 돈','차액(+받을/−보낼)'],...ppl.map(p=>[p.m,Math.round(p.paid),Math.round(p.owe),Math.round(p.net)]),[],['보내는 사람','받는 사람','금액'],...tx.map(x=>[x.from,x.to,x.amt])])}
+function ledgerCSV(t){const b=baseOf(t),r=n=>TB.rnd(n,b);return csv([['날짜','분류','내용','결제자','나눈 사람','인원','통화','현지금액','적용 환율',`금액(${b})`,`1인 부담(${b})`],...t.ex.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(e=>{const k=krw(t,e);return[e.date,e.cat,e.title,e.payer,e.split.join(' '),e.split.length,e.cur==='FX'?(e.code||t.fx.code):(e.cur||'KRW'),e.cur==='FX'||(e.cur||'KRW')!==b?e.amt:'',e.cur==='FX'?(e.rate||t.fx.rate):'',r(k),r(k/e.split.length)]})])}
+function settleCSV(t){const {ppl,tx}=settle(t,unit);const b=baseOf(t),r=n=>TB.rnd(n,b);return csv([[`이름 (${b})`,'낸 돈','부담할 돈','차액(+받을/−보낼)'],...ppl.map(p=>[p.m,r(p.paid),r(p.owe),r(p.net)]),[],['보내는 사람','받는 사람','금액'],...tx.map(x=>[x.from,x.to,x.amt])])}
 function ics(t){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tripbook//KO','CALSCALE:GREGORIAN'];const e=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');const st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  Object.entries(t.days||{}).forEach(([d,items])=>items.forEach(x=>{const D=d.replace(/-/g,'');const tm=/^\d{1,2}:\d{2}$/.test(x.time||'')?x.time.padStart(5,'0'):'';L.push('BEGIN:VEVENT','UID:'+x.id+'@tripbook','DTSTAMP:'+st);
   if(tm){const [h,m]=tm.split(':').map(Number);const eh=String(Math.min(23,h+1)).padStart(2,'0');L.push('DTSTART:'+D+'T'+tm.replace(':','')+'00','DTEND:'+D+'T'+eh+String(m).padStart(2,'0')+'00')}else L.push('DTSTART;VALUE=DATE:'+D);
@@ -426,24 +466,196 @@ function openDlg(title,html,onOk,extra){$('#dlgT').textContent=title;const f=$('
  f.onsubmit=ev=>{ev.preventDefault();if(onOk(f)!==false)closeDlg()};$('#dNo').onclick=closeDlg;if(extra)$('#dDel').onclick=()=>{const b=$('#dDel');if(b.dataset.c){extra.fn();closeDlg()}else{b.dataset.c=1;b.textContent='한 번 더 누르면 삭제'}}}
 function closeDlg(){$('#ov').classList.remove('on')}
 $('#ov').onclick=e=>{if(e.target.id==='ov')closeDlg()};document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();if(ed)closeDeco()}});
-function itemDlg(d,id){const t=T();const x=id?(t.days[d]||[]).find(i=>i.id===id):null;const D=days(t);
- openDlg(x?'일정 수정':'일정 추가',`<div class="row"><label class="l">날짜<select id="iD">${[...new Set([...D,d])].map(k=>`<option value="${k}"${k===d?' selected':''}>${fmtD(k)}</option>`).join('')}</select></label><label class="l">시간<input type="time" id="iT" value="${esc(x?.time||'')}"></label></div>
+function itemDlg(d,id,pre){const t=T();const x=id?(t.days[d]||[]).find(i=>i.id===id):(pre||null);const D=days(t);
+ openDlg(id?'일정 수정':'일정 추가',`<div class="row"><label class="l">날짜<select id="iD">${[...new Set([...D,d])].map(k=>`<option value="${k}"${k===d?' selected':''}>${fmtD(k)}</option>`).join('')}</select></label><label class="l">시간<input type="time" id="iT" value="${esc(x?.time||'')}"></label></div>
  <label class="l">할 일<input id="iTi" value="${esc(x?.title||'')}" required placeholder="예: 성수동 카페"></label><label class="l">장소<input id="iP" value="${esc(x?.place||'')}"></label><label class="l">메모<input id="iN" value="${esc(x?.note||'')}" placeholder="예약번호, 준비물 등"></label>`,
  f=>{const nd=f.querySelector('#iD').value;const o={id:x?.id||uid(),time:f.querySelector('#iT').value,title:f.querySelector('#iTi').value.trim(),place:f.querySelector('#iP').value.trim(),note:f.querySelector('#iN').value.trim()};if(!o.title)return false;
-  if(x)t.days[d]=t.days[d].filter(i=>i.id!==x.id);(t.days[nd]=t.days[nd]||[]).push(o);save(t)},x?{label:'삭제',fn:()=>{t.days[d]=t.days[d].filter(i=>i.id!==x.id);save(t)}}:null)}
+  if(id)t.days[d]=t.days[d].filter(i=>i.id!==x.id);(t.days[nd]=t.days[nd]||[]).push(o);save(t);if(pre)toast(fmtD(nd)+' 일정에 넣었어요')},id?{label:'삭제',fn:()=>{t.days[d]=t.days[d].filter(i=>i.id!==x.id);save(t)}}:null)}
 function expDlg(id){const t=T();const e=t.ex.find(x=>x.id===id);if(!e)return;openDlg('지출 수정',expFormHTML(t,e),f=>{const n=readExp(t,f,e);if(!n)return false;t.ex=t.ex.map(x=>x.id===id?n:x);save(t)},{label:'삭제',fn:()=>{t.ex=t.ex.filter(x=>x.id!==id);save(t)}});wireConv(t,$('#dlgF'))}
-function tripDlg(isNew){const t=isNew?blankTrip():JSON.parse(JSON.stringify(T()));
- openDlg(isNew?'새 여행':'여행 정보',`<label class="l">여행 이름<input id="tN" value="${esc(isNew?'':t.name)}" required placeholder="예: 12월 제주 가족여행"></label><label class="l">여행지<input id="tDe" value="${esc(t.dest)}" placeholder="예: 제주, 오사카, 다낭"></label>
+/* ---------- 여행 정보 창: 나라·도시·위치·통화·환율 ---------- */
+function tripDlg(isNew,pre){const t=isNew?{...blankTrip(),...(pre||{})}:JSON.parse(JSON.stringify(T()));
+ let cc=(t.cc||[]).slice(),loc=t.loc?{...t.loc}:null,city=t.city||'',fxAt=t.fx?.at||'',fxT=t.fx?.t||0,manual=!!t.fx?.manual;const oldBase=baseOf(t);
+ openDlg(isNew?'새 여행':'여행 정보',`<label class="l">여행 이름<input id="tN" value="${esc(isNew?'':t.name)}" required placeholder="예: 12월 오사카 가족여행"></label>
+ <div class="l" style="display:grid;gap:6px;font-size:14px;color:var(--mute)">여행 나라 (여러 나라도 돼요)<div class="ccchips" id="tCC"></div><input id="tQ" placeholder="나라나 도시 이름으로 찾기 (예: 일본, 오사카, 사이판)" autocomplete="off"><div class="sugg" id="tQr"></div></div>
+ <label class="l">여행지 (도시)<span style="display:flex;gap:6px"><input id="tDe" value="${esc(t.dest)}" placeholder="예: 오사카, 다낭, 제주"><button type="button" class="btn sm" id="tFind">위치 찾기</button></span></label><div class="sugg" id="tDr"></div>
+ <div class="mini" id="tMap"></div><p class="note" id="tLoc"></p>
  <div class="row"><label class="l">출발일<input type="date" id="tS" value="${esc(t.start)}" required></label><label class="l">도착일<input type="date" id="tE" value="${esc(t.end)}" required></label></div>
  <label class="l">함께 가는 사람 (쉼표로 구분)<input id="tM" value="${esc(t.members.join(', '))}" required></label>
- <div class="row"><label class="l">총 예산 (원)<input type="number" id="tB" min="0" value="${t.budget||''}" placeholder="선택"></label><label class="l">현지 통화<input id="tC" value="${esc(t.fx?.code||'')}" placeholder="예: JPY, USD"></label><label class="l">1단위 = 원<input type="number" id="tR" step="any" min="0" value="${t.fx?.rate||''}" placeholder="예: 9.2"></label></div>
- <p class="note">이름을 바꾸면 기존 지출의 결제자·나눔 대상은 그대로 남아요. 같은 이름을 쓰세요.</p>`,
+ <div class="row"><label class="l">기준 통화 (정산·합계)<select id="tBase">${TB.curOptions(oldBase,[oldBase])}</select></label><label class="l">총 예산 (기준 통화)<input type="number" id="tB" min="0" step="any" value="${t.budget||''}" placeholder="선택"></label></div>
+ <div class="row"><label class="l">현지 통화<select id="tC"><option value="">없음 (기준 통화만)</option>${TB.curOptions(t.fx?.code||'',[t.fx?.code])}</select></label><label class="l"><span id="tRL">환율</span><span style="display:flex;gap:6px"><input type="number" id="tR" step="any" min="0" value="${t.fx?.rate||''}" placeholder="자동"><button type="button" class="btn sm" id="tFx">환율 받기</button></span></label></div>
+ <p class="note" id="tFxN"></p>
+ <p class="note">사람 이름을 바꾸면 기존 지출의 결제자·나눔 대상은 그대로 남아요. 같은 이름을 쓰세요.</p>`,
  f=>{const g=s=>f.querySelector(s).value.trim();const s=g('#tS'),e=g('#tE');if(e<s){toast('도착일이 출발일보다 빨라요');return false}
   const ms=[...new Set(g('#tM').split(/[,，]/).map(x=>x.trim()).filter(Boolean))];if(!ms.length){toast('사람을 한 명 이상 적어 주세요');return false}
-  Object.assign(t,{name:g('#tN')||'여행',dest:g('#tDe'),start:s,end:e,members:ms,budget:+g('#tB')||0,fx:{code:g('#tC').toUpperCase().slice(0,5),rate:+g('#tR')||0}});cur=t.id;try{localStorage.setItem('tripbook.cur',cur)}catch(x){}save(t)},
- isNew?null:{label:'여행 삭제',fn:()=>removeTrip(t.id)})}
+  const dest=g('#tDe');const fc=TB.findCity(dest);if(fc&&(!cc.length||cc.includes(fc.cc))){city=fc.id;if(!cc.includes(fc.cc))cc.push(fc.cc);if(!loc)loc={lat:fc.lat,lon:fc.lon}}else if(city&&TB.CBY[city]&&!dest.includes(TB.CBY[city].ko.replace(/\(.*\)/,'')))city='';
+  const base=g('#tBase')||'KRW',code=g('#tC');
+  Object.assign(t,{name:g('#tN')||'여행',dest,start:s,end:e,members:ms,budget:+g('#tB')||0,cc,city,loc,base,fx:{code,rate:code?(+g('#tR')||0):0,at:fxAt,t:fxT,manual}});
+  if(base!==oldBase)fixCross(t);cur=t.id;try{localStorage.setItem('tripbook.cur',cur)}catch(x){}save(t);if(location.hash.slice(1)==='home'||!location.hash)location.hash='plan'},
+ isNew?null:{label:'여행 삭제',fn:()=>{removeTrip(t.id);location.hash='home'}});
+ const F=$('#dlgF'),q=s=>F.querySelector(s);
+ const drawCC=()=>{q('#tCC').innerHTML=cc.length?cc.map(c=>`<button type="button" data-rm="${c}" aria-label="${esc(TB.ctryName(c))} 빼기">${TB.flag(c)} ${esc(TB.ctryName(c))} ✕</button>`).join(''):'<span class="note">아직 고른 나라가 없어요</span>';
+  q('#tCC').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cc=cc.filter(x=>x!==b.dataset.rm);drawCC();drawMap()})};
+ const addCC=c=>{if(!c||cc.includes(c))return;cc.push(c);drawCC();const lc=(window.CTRY[c]||[])[1];const sel=q('#tC');
+  if(lc&&lc!==q('#tBase').value&&(!sel.value||cc.length===1)){if(![...sel.options].some(o=>o.value===lc))sel.insertAdjacentHTML('beforeend',`<option value="${lc}">${lc} · ${esc(TB.curName(lc))}</option>`);sel.value=lc;manual=false;getFx()}};
+ const setLoc=(l,label)=>{loc=l;drawMap();q('#tLoc').textContent=l?`📍 ${label||'지도에서 고른 위치'} (${l.lat.toFixed(2)}, ${l.lon.toFixed(2)}) · 지도를 눌러 옮길 수 있어요`:'도시를 찾거나 지도를 눌러 여행지 위치를 정하세요. 첫 화면 세계 지도에 핀으로 나와요.'};
+ let pan=null;const drawMap=()=>{const fill={};cc.forEach(c=>fill[c]='var(--vis)');q('#tMap').innerHTML=TB.mapSVG({fill,pins:loc?[{...loc,id:'x',color:'var(--red)'}]:[],id:'tSvg',label:'여행지 위치 고르기'});
+  const svg=q('#tSvg');pan=TB.mapPan(svg,({x,y,target})=>{const [lat,lon]=TB.unproj(x,y);const pc=target?.closest?.('[data-cc]')?.dataset.cc;if(pc)addCC(pc);setLoc({lat,lon},pc?TB.ctryName(pc):'')},pinScale(svg));
+  const b=TB.fitBox(svg,cc,loc?[loc]:[]);if(b)pan.set(...b);else pan.set(...TB.REGION['전체'])};
+ drawCC();setLoc(loc,t.dest);
+ const sugg=(el,list)=>{el.innerHTML=list.map((r,i)=>`<button type="button" data-i="${i}">${r.html}</button>`).join('');el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{list[+b.dataset.i].go();el.innerHTML=''})};
+ const pickCity=c=>{addCC(c.cc);city=c.id;q('#tDe').value=c.ko;if(!q('#tN').value)q('#tN').value=c.ko+' 여행';setLoc({lat:c.lat,lon:c.lon},c.ko)};
+ q('#tQ').oninput=e=>{const r=TB.searchPlaces(e.target.value);sugg(q('#tQr'),r.map(x=>x.type==='city'?{html:`${TB.flag(x.c.cc)} <b>${esc(x.c.ko)}</b> · ${esc(TB.ctryName(x.c.cc))} <span class="note">도시</span>`,go:()=>{pickCity(x.c);q('#tQ').value=''}}:{html:`${TB.flag(x.cc)} <b>${esc(TB.ctryName(x.cc))}</b> <span class="note">나라</span>`,go:()=>{addCC(x.cc);q('#tQ').value='';drawMap()}}))};
+ q('#tQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();q('#tQr button')?.click()}};
+ q('#tFind').onclick=async()=>{const v=q('#tDe').value.trim();if(!v){toast('여행지 이름을 적어 주세요');return}const fc=TB.findCity(v);
+  const local=fc?[{html:`${TB.flag(fc.cc)} <b>${esc(fc.ko)}</b> · ${esc(TB.ctryName(fc.cc))}`,go:()=>pickCity(fc)}]:[];sugg(q('#tDr'),local);
+  if(!navigator.onLine){if(!local.length)toast('인터넷이 안 돼요. 지도를 눌러 위치를 정하세요');return}
+  try{q('#tFind').disabled=true;const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&addressdetails=1&accept-language=ko&q='+encodeURIComponent(v));const j=await r.json();
+   const more=(j||[]).map(x=>{const c=String(x.address?.country_code||'').toUpperCase();const nm=String(x.display_name||'').split(',').slice(0,3).join(',');return{html:`${TB.flag(c)} ${esc(nm)}`,go:()=>{if(c)addCC(c);setLoc({lat:+(+x.lat).toFixed(4),lon:+(+x.lon).toFixed(4)},nm.split(',')[0])}}});
+   sugg(q('#tDr'),[...local,...more]);if(!local.length&&!more.length)toast('찾지 못했어요. 지도를 눌러 위치를 정하세요')}
+  catch(e){if(!local.length)toast('찾지 못했어요. 지도를 눌러 위치를 정하세요')}finally{q('#tFind').disabled=false}};
+ const rl=()=>{const c=q('#tC').value,b=q('#tBase').value;q('#tRL').textContent=c?`1 ${c} = ? ${baseLbl(b)}`:'환율';q('#tR').disabled=!c;q('#tFx').disabled=!c;
+  q('#tFxN').textContent=!c?'':manual?'직접 적은 환율이에요. ‘환율 받기’를 누르면 오늘 환율로 바뀌어요.':fxAt?`자동 환율 · ${fxAt} 기준 (open.er-api.com). 여행 중 앱을 열면 저절로 새로 받아요.`:''};
+ async function getFx(force){const c=q('#tC').value,b=q('#tBase').value;rl();if(!c)return;if(c===b){q('#tR').value=1;return}
+  try{q('#tFxN').textContent='환율을 받는 중…';const r=await TB.fxRate(c,b,force);q('#tR').value=TB.fxRound(r.rate);fxAt=r.upd;fxT=r.t||Date.now();manual=false;rl();if(!navigator.onLine)q('#tFxN').textContent=`인터넷이 안 돼서 마지막으로 받은 환율(${r.upd} 기준)을 썼어요.`}
+  catch(e){const old=TB.fxCached(c);q('#tFxN').textContent=old?'':'환율을 받지 못했어요. 인터넷 연결을 확인하거나 직접 적어 주세요.';if(old&&old.rates[b]){q('#tR').value=TB.fxRound(old.rates[b]);fxAt=old.upd;q('#tFxN').textContent=`인터넷이 안 돼서 마지막으로 받은 환율(${old.upd} 기준)을 썼어요.`}}}
+ q('#tC').onchange=()=>{manual=false;getFx()};q('#tBase').onchange=()=>{manual=false;getFx()};q('#tR').oninput=()=>{manual=true;rl()};q('#tFx').onclick=()=>getFx(true);
+ rl();setTimeout(drawMap,0);if(isNew&&!cc.length)setTimeout(()=>q('#tN').focus(),40)}
+/* 기준 통화를 바꾸면 다른 통화로 적힌 지출을 바꿀 환율을 받아 둡니다 */
+async function fixCross(t){const b=baseOf(t);const codes=new Set();t.ex.forEach(e=>{const c=e.cur==='FX'?(e.code&&e.code!==t.fx.code?e.code:null):(e.cur||'KRW');if(c&&c!==b)codes.add(c)});t.xr=t.xr||{};
+ for(const c of codes){try{const r=await TB.fxRate(c,b);t.xr[c]=r.rate}catch(e){toast(c+' 환율을 받지 못해 일부 금액이 0으로 보여요. 인터넷 연결 후 다시 열어 주세요')}}
+ /* 지출의 외화 환율도 새 기준 통화로 */
+ if(t.fx.code){const fr=t.fx.rate;t.ex.forEach(e=>{if(e.cur==='FX'&&(!e.code||e.code===t.fx.code))e.rate=fr})}
+ save(t)}
 $('#newTrip').onclick=()=>tripDlg(true);$('#editTrip').onclick=()=>tripDlg(false);
-$('#tripSel').onchange=e=>{cur=e.target.value;aiRes=null;$('#aiOut').innerHTML='<p class="empty">스타일을 고르고 ‘요청문 만들기’를 누르세요.</p>';try{localStorage.setItem('tripbook.cur',cur)}catch(x){}render()};
+$('#tripSel').onchange=e=>{cur=e.target.value;aiRes=null;$('#aiOut').innerHTML='<p class="empty">스타일을 고르고 ‘요청문 만들기’를 누르세요.</p>';try{localStorage.setItem('tripbook.cur',cur)}catch(x){}if(isHome())location.hash='plan';else render()};
+$('#homeBtn').onclick=()=>{location.hash='home'};
+const pinScale=svg=>()=>{const w=svg.viewBox.baseVal.width||1000;const k=Math.max(.06,Math.min(1.4,w/1000*1.6));svg.querySelectorAll('.pin').forEach(p=>{const m=p.getAttribute('transform').match(/translate\(([^)]+)\)/);p.setAttribute('transform',`translate(${m[1]}) scale(${k.toFixed(3)})`)})};
+
+/* ---------- 첫 화면: 나의 여행 지도 ---------- */
+const st=t=>{const td=today();return t.end<td?'past':t.start<=td?'now':'plan'};
+const stTxt=t=>{const s=st(t);if(s==='past')return'다녀온 여행';if(s==='now')return'여행 중';const n=Math.round((pd(t.start)-pd(today()))/864e5);return'D-'+n};
+const tripLoc=t=>t.loc||(TB.tripCity(t)?{lat:TB.tripCity(t).lat,lon:TB.tripCity(t).lon}:null);
+let homeSel=null,homePan=null,homeVB=null,homeKey='';
+function renderHome(){const el=$('#s-home');const L=Object.values(trips).sort((a,b)=>String(b.start).localeCompare(String(a.start)));const hk=L.map(t=>t.id+(t.cc||[]).join('')+JSON.stringify(t.loc||'')).join('|');if(hk!==homeKey){homeKey=hk;homeVB=null}
+ const fill={},cnt={};for(const t of L)for(const c of t.cc||[]){const v=st(t)==='plan'?'plan':'vis';if(fill[c]!=='var(--vis)')fill[c]=v==='vis'?'var(--vis)':'var(--plan)';cnt[c]=1}
+ const groups={};for(const t of L){const l=tripLoc(t);if(!l)continue;const k=l.lat.toFixed(1)+','+l.lon.toFixed(1);(groups[k]=groups[k]||{lat:l.lat,lon:l.lon,ids:[]}).ids.push(t.id)}
+ const pins=Object.entries(groups).map(([k,g])=>({lat:g.lat,lon:g.lon,id:k,n:g.ids.length,color:g.ids.some(id=>st(trips[id])!=='plan')?'var(--red)':'var(--plan)'}));
+ const vc=Object.keys(fill).filter(c=>fill[c]==='var(--vis)').length,pc=Object.keys(fill).length-vc;
+ const sel=homeSel;let selIds=null,selHead='';
+ if(sel?.pin&&groups[sel.pin]){selIds=groups[sel.pin].ids;selHead=`📍 ${esc(trips[selIds[0]].dest||'이 곳')}의 여행`}
+ else if(sel?.cc){selIds=L.filter(t=>(t.cc||[]).includes(sel.cc)).map(t=>t.id);selHead=`${TB.flag(sel.cc)} ${esc(TB.ctryName(sel.cc))}`}
+ el.innerHTML=`<h2 style="margin-top:8px">나의 여행 지도</h2><p class="sub">${L.length?`다녀온 나라 ${vc}곳${pc?` · 갈 나라 ${pc}곳`:''} · 여행 ${L.length}번. 핀이나 나라를 누르면 그 여행으로 가요.`:'여행을 만들면 다녀온 나라는 파랗게, 갈 나라는 주황색으로 칠해져요.'}</p>
+ <div class="acts" style="justify-content:flex-start" id="hReg">${Object.keys(TB.REGION).map(r=>`<button class="btn sm" data-r="${r}">${r}</button>`).join('')}</div>
+ <div class="mapbox"><div id="hMap">${TB.mapSVG({fill,pins,id:'hSvg',label:'나의 여행 지도'})}</div><div class="zm"><button type="button" id="zIn" aria-label="확대">+</button><button type="button" id="zOut" aria-label="축소">−</button></div></div>
+ <div class="legend"><span><i style="background:var(--vis)"></i>다녀온 나라</span><span><i style="background:var(--plan)"></i>갈 나라</span><span><i style="background:var(--red);border-radius:50%"></i>여행지 핀</span></div>
+ <div id="hPick" style="margin-top:14px">${sel?`<div class="panel"><div class="acts" style="justify-content:flex-start;align-items:center"><b style="font-size:18px">${selHead}</b><span class="sp"></span><button class="btn sm" id="hClr">닫기</button></div>${selIds.length?`<div class="tcards" style="margin-top:10px">${selIds.map(id=>tcard(trips[id])).join('')}</div>`:`<p class="empty">아직 이 나라 여행이 없어요.</p>`}${sel.cc?`<button class="btn pri" id="hNew" style="margin-top:10px">+ ${esc(TB.ctryName(sel.cc))} 여행 만들기</button>`:''}</div>`:''}</div>
+ <h2 style="margin-top:26px">여행 목록</h2>
+ ${L.length?`<div class="tcards">${L.map(tcard).join('')}</div>`:`<p class="empty">아직 여행이 없어요.</p>`}
+ <div class="acts" style="justify-content:flex-start;margin-top:14px"><button class="btn pri" id="hAdd">+ 새 여행 만들기</button>${L.length?'':'<button class="btn" id="hEx">예시 여행 불러오기</button>'}</div>`;
+ const svg=$('#hSvg');homePan=TB.mapPan(svg,({target})=>{const p=target?.closest?.('[data-pin]');if(p){const ids=groups[p.dataset.pin].ids;if(ids.length===1)return go(ids[0]);homeSel={pin:p.dataset.pin};return renderHome()}
+  const c=target?.closest?.('[data-cc]')?.dataset.cc;if(c){const ids=L.filter(t=>(t.cc||[]).includes(c)).map(t=>t.id);if(ids.length===1&&homeSel?.cc!==c){homeSel={cc:c};renderHome();return}homeSel={cc:c};renderHome()}},()=>{pinScale(svg)();const v=svg.viewBox.baseVal;homeVB=[v.x,v.y,v.width,v.height]});
+ if(homeVB)homePan.set(...homeVB);else{const b=TB.fitBox(svg,Object.keys(fill),pins);homePan.set(...(b&&L.length?b:TB.REGION['전체']))}
+ if(sel?.cc)svg.querySelector(`path[data-cc="${sel.cc}"]`)?.classList.add('sel');
+ el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>homePan.set(...TB.REGION[b.dataset.r]));$('#zIn').onclick=()=>homePan.zoom(1/1.5);$('#zOut').onclick=()=>homePan.zoom(1.5);
+ el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ $('#hClr')&&($('#hClr').onclick=()=>{homeSel=null;renderHome()});$('#hNew')&&($('#hNew').onclick=()=>tripDlg(true,{cc:[sel.cc],fx:{code:(window.CTRY[sel.cc]||[])[1]==='KRW'?'':(window.CTRY[sel.cc]||[])[1]||'',rate:0}}));
+ $('#hAdd').onclick=()=>tripDlg(true);$('#hEx')&&($('#hEx').onclick=()=>{const s=sampleTrip();cur=s.id;save(s);location.hash='plan'})}
+function tcard(t){const s=st(t);const tot=t.ex.reduce((a,e)=>a+krw(t,e),0);const im=imgs[t.id];
+ return `<button type="button" class="tcard" data-go="${esc(t.id)}"><span class="th" style="${im?`background-image:url('${im}')`:(t.cc||[]).length>1?'font-size:20px':''}">${im?'':((t.cc||[]).map(TB.flag).join('')||'✈️')}</span><span><b>${esc(t.name)}</b><span class="note">${(t.cc||[]).map(TB.flag).join(' ')} ${esc(t.dest||'')} · ${esc(t.start.slice(2).replace(/-/g,'.'))}–${esc(t.end.slice(5).replace(/-/g,'.'))}</span><br><span class="st" style="color:${s==='plan'?'var(--plan)':s==='now'?'var(--red)':'var(--blueT)'}">${stTxt(t)}</span> <span class="note">${tot?TB.fmtMoney(tot,baseOf(t)):''}</span></span></button>`}
+function go(id){cur=id;try{localStorage.setItem('tripbook.cur',id)}catch(e){}homeSel=null;location.hash='plan';window.scrollTo(0,0)}
+
+/* ---------- 여행지 기본 정보 ---------- */
+const WMO=c=>c===0?['☀️','맑음']:c<=2?['🌤️','구름 조금']:c===3?['☁️','흐림']:c<=48?['🌫️','안개']:c<=57?['🌦️','이슬비']:c<=67?['🌧️','비']:c<=77?['🌨️','눈']:c<=82?['🌧️','소나기']:c<=86?['🌨️','눈 소나기']:['⛈️','뇌우'];
+async function weather(l){const k='tripbook.wx.'+l.lat.toFixed(2)+','+l.lon.toFixed(2);let c=null;try{c=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ if(c&&Date.now()-c.t<3*36e5)return c;if(!navigator.onLine)return c;
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=16`);const j=await r.json();if(!j.daily)throw 0;
+  c={t:Date.now(),d:j.daily};try{localStorage.setItem(k,JSON.stringify(c))}catch(e){}return c}catch(e){return c}}
+function plugTip(I,cc){if(cc==='KR'||!I.plug)return'';const cf=/\b[CF]\b/.test(I.plug),v=/2[2-4]0/.test(I.volt||'');return cf&&v?'한국 플러그 그대로 쓸 수 있어요':'멀티 어댑터가 필요해요'+(v?'':' (휴대폰·노트북 충전기는 대부분 110~240V 겸용)')}
+function renderInfo(){const t=T(),el=$('#s-info');if(!t){el.innerHTML='';return}const ccs=t.cc||[];
+ if(!ccs.length){el.innerHTML=`<h2>여행지 정보</h2><p class="empty">여행 나라를 고르면 수도·언어·환율·시차·전압·긴급전화·비자 같은 기본 정보가 여기에 나와요.</p><button class="btn pri" id="inSet">여행 나라 고르기</button>`;$('#inSet').onclick=()=>tripDlg(false);return}
+ const c=TB.tripCity(t);const l=tripLoc(t);
+ el.innerHTML=`<h2>여행지 기본 정보</h2><p class="sub">앱에 들어 있어서 인터넷이 없어도 보여요. 입국·비자 조건은 자주 바뀌니 출발 전에 꼭 다시 확인하세요.</p>`+
+ ccs.map(cc=>{const I=(window.CINFO||{})[cc]||{};const tz=(c&&c.cc===cc&&c.tz)||TB.TZ[cc];const ti=tz?TB.tzInfo(tz):null;const lc=I.cur||(window.CTRY[cc]||[])[1];const b=baseOf(t);
+  let rate='';if(lc&&lc!==b){if(t.fx?.code===lc)rate=fxLine(t);else{const o=TB.fxCached(lc);if(o?.rates?.[b])rate=`1 ${lc} = ${TB.rateTxt(TB.fxRound(o.rates[b]),b)} (${o.upd} 기준)`}}
+  const tel=n=>n?String(n).split(/[,/]/).map(x=>`<a href="tel:${esc(x.trim())}">${esc(x.trim())}</a>`).join(', '):'';
+  const rows=[['수도',esc(I.cap)],['언어',esc(I.lang)],['통화',lc?`${esc(lc)} · ${esc(TB.curName(lc))}${rate?`<br><b>${rate}</b>`:''}`:''],['현지 시각',ti?`<b>${esc(ti.now)}</b><br>${esc(ti.diff)}`:''],
+   ['전압·플러그',I.volt||I.plug?`${esc(I.volt||'')}${I.plug?' · 플러그 '+esc(I.plug)+'형':''}<br><span class="note">${esc(plugTip(I,cc))}</span>`:''],
+   ['긴급전화',I.police||I.amb?`경찰 ${tel(I.police)}${I.amb?' · 구급 '+tel(I.amb):''}`:''],['팁 문화',esc(I.tip)],
+   ['한국인 무비자',cc==='KR'?'':`${I.visa?'<b>'+esc(I.visa)+'</b><br>':''}<span class="note">출발 전 <a href="https://www.0404.go.kr" target="_blank" rel="noopener">외교부 해외안전여행</a>에서 꼭 확인하세요</span>`],
+   ['여행하기 좋은 때',esc(I.season)],['참고',esc(I.note)]].filter(r=>r[1]);
+  return `<div class="info"><h3>${TB.flag(cc)} ${esc(TB.ctryName(cc))}</h3><dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`}).join('')+
+ (ccs.some(c=>c!=='KR')?`<div class="info"><h3>🆘 해외에서 급할 때</h3><dl class="kv"><dt>영사콜센터</dt><dd><a href="tel:+82232100404">+82-2-3210-0404</a> (24시간, 여권 분실·사건사고)</dd><dt>대사관·영사관</dt><dd><a href="https://www.0404.go.kr" target="_blank" rel="noopener">외교부 해외안전여행</a>에서 나라별 연락처를 확인하세요</dd></dl></div>`:'')+
+ `<div class="info"><h3>🌤️ 날씨 예보${c?' · '+esc(c.ko):t.dest?' · '+esc(t.dest):''}</h3><div id="wx">${l?'<p class="note">날씨를 불러오는 중…</p>':'<p class="note">여행 정보에서 여행지 위치를 정하면 날씨 예보가 보여요.</p>'}</div></div>`;
+ if(l)weather(l).then(w=>{const box=$('#wx');if(!box||T()!==t)return;if(!w){box.innerHTML='<p class="note">인터넷이 연결되면 앞으로 16일 날씨 예보가 보여요.</p>';return}
+  const D=w.d,set=new Set(days(t));box.innerHTML=`<div class="wx">${D.time.map((d,i)=>{const [e,n]=WMO(D.weather_code[i]);return `<div class="${set.has(d)?'on':''}"><b>${+d.slice(5,7)}/${+d.slice(8)}</b><span class="e" aria-hidden="true">${e}</span>${n}<br><b>${Math.round(D.temperature_2m_max[i])}°</b> / ${Math.round(D.temperature_2m_min[i])}°${D.precipitation_probability_max?.[i]!=null?`<br>☔ ${D.precipitation_probability_max[i]}%`:''}</div>`}).join('')}</div>
+  <p class="note">${days(t).some(d=>set.has(d)&&D.time.includes(d))?'파란 칸이 여행 날짜예요. ':'여행 날짜가 16일 안으로 다가오면 여행 날의 예보가 파랗게 표시돼요. '}Open-Meteo 예보 · ${new Date(w.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})} 받음</p>`})}
+
+/* ---------- 가볼 곳·맛집 ---------- */
+const spotCity={};let SP=[];
+const gmap=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);const nmap=q=>'https://map.naver.com/p/search/'+encodeURIComponent(q);
+function spotCard(o){const t=T();const i=SP.push(o)-1;const on=(t.wish||[]).some(w=>w.key===o.key);
+ return `<div class="spot"><div class="sh"><b>${esc(o.n)}</b>${o.chip?`<span class="tchip">${esc(o.chip)}</span>`:''}</div>${o.sub?`<div class="note">${esc(o.sub)}</div>`:''}${o.d?`<p>${esc(o.d)}</p>`:''}${o.more?`<div class="note">${o.more}</div>`:''}
+ <div class="sacts"><button class="btn" data-w="${i}" aria-pressed="${on}">${on?'♥ 가고 싶어요':'♡ 가고 싶어요'}</button><button class="btn" data-p="${i}">+ 일정에 넣기</button><a class="btn" href="${gmap(o.gq)}" target="_blank" rel="noopener">구글 지도</a><a class="btn" href="${nmap(o.nq)}" target="_blank" rel="noopener">네이버 지도</a></div></div>`}
+function renderSpots(){const t=T(),el=$('#s-spots');if(!t){el.innerHTML='';return}SP=[];t.wish=t.wish||[];
+ const mine=TB.CITY.filter(c=>(t.cc||[]).includes(c.cc));const cid=spotCity[t.id]||TB.tripCity(t)?.id||mine[0]?.id||'';const c=TB.CBY[cid];
+ const opt=x=>`<option value="${x.id}"${x.id===cid?' selected':''}>${TB.flag(x.cc)} ${esc(x.ko)}</option>`;
+ const ckey=c?c.id:'x';const cname=c?c.ko:(t.dest||'여행지');
+ const toS=(s)=>({key:'s:'+ckey+':'+s.n,n:s.n,chip:s.t,sub:[s.a,s.en].filter(Boolean).join(' · '),d:s.d,gq:s.en+(c?', '+c.en:''),nq:cname+' '+s.n,plan:{title:s.n,place:s.n+(s.a?' ('+s.a+')':''),note:s.d}});
+ const toF=(f)=>({key:'f:'+ckey+':'+f.n,n:f.n,chip:'현지 음식',d:f.d,gq:(f.q||cname+' '+f.n),nq:(f.q||cname+' '+f.n)+' 맛집',plan:{title:f.n+' 먹기',place:'',note:f.d}});
+ const recs=t.recs?.city===ckey?t.recs.list:[];
+ el.innerHTML=`<h2>가볼 곳·맛집</h2><p class="sub">한국인이 많이 가는 명소와 꼭 먹어 볼 음식을 모았어요. 가게는 자주 바뀌어서 지도 검색으로 연결하고, 최신 맛집은 아래에서 Claude에게 물어볼 수 있어요.</p>
+ <div class="acts" style="justify-content:flex-start;align-items:center"><label class="l" style="grid-template-columns:auto auto;align-items:center;gap:8px">도시<select id="spC">${mine.length?`<optgroup label="이 여행">${mine.map(opt).join('')}</optgroup>`:''}<optgroup label="다른 도시">${TB.CITY.filter(x=>!mine.includes(x)).map(opt).join('')}</optgroup>${c?'':`<option value="" selected>${esc(cname)} (목록 없음)</option>`}</select></label></div>
+ ${t.wish.length?`<h3 style="margin-top:20px">♥ 가고 싶어요 ${t.wish.length}곳</h3><div class="spots">${t.wish.map(w=>spotCard(w)).join('')}</div>`:''}
+ ${c?`<h3 style="margin-top:24px">📍 ${esc(c.ko)} 대표 명소</h3><div class="spots">${c.spots.map(s=>spotCard(toS(s))).join('')}</div>
+ <h3 style="margin-top:24px">🍜 ${esc(c.ko)}에서 꼭 먹어 볼 음식</h3><p class="note">‘네이버 지도’를 누르면 근처 맛집 검색 결과가 열려요.</p><div class="spots">${c.foods.map(f=>spotCard(toF(f))).join('')}</div>`:`<p class="empty" style="margin-top:16px">${esc(cname)}은(는) 아직 기본 목록이 없어요. 아래에서 Claude에게 추천을 받아 보세요.</p>`}
+ <h3 style="margin-top:28px">🤖 Claude에게 최신 맛집·명소 추천받기</h3>
+ <div class="cols"><form class="f panel" id="rcF"><div class="lab">무엇을 찾을까요</div><div class="picks" id="rcK">${['맛집','카페','관광지','야경','쇼핑','체험'].map((k,i)=>`<label><input type="checkbox" value="${k}"${i<2?' checked':''}>${k}</label>`).join('')}</div>
+  <label class="l">조건 (선택)<input id="rcM" placeholder="예: 숙소 난바 근처, 1인 2만원 이하, 현지인 맛집"></label><button class="btn pri" type="submit">요청문 만들기</button>
+  <div id="rcS" style="display:none"><textarea id="rcP" readonly style="min-height:110px;margin:8px 0"></textarea><div class="acts" style="justify-content:flex-start"><button class="btn pri" type="button" id="rcCp">요청문 복사</button><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center">Claude 열기</a></div>
+  <label class="l" style="margin-top:10px">Claude의 답을 통째로 붙여 넣으세요<textarea id="rcA" style="min-height:110px" placeholder='{"places":[...]} 가 들어 있는 답'></textarea></label><button class="btn pri" type="button" id="rcL">추천 불러오기</button></div></form>
+  <div>${recs.length?`<p class="note">${esc(t.recs.at)}에 받은 추천 ${recs.length}곳</p><div class="spots">${recs.map(r=>spotCard({key:'r:'+ckey+':'+r.name,n:r.name,chip:r.kind,sub:r.area,d:r.desc,more:[r.menu&&'대표 메뉴: '+esc(r.menu),r.price&&'예산: '+esc(r.price),r.hours&&'영업: '+esc(r.hours),r.tip&&'팁: '+esc(r.tip)].filter(Boolean).join('<br>'),gq:r.name+' '+(c?c.en:cname),nq:cname+' '+r.name,plan:{title:r.name,place:[r.name,r.area].filter(Boolean).join(' · '),note:[r.menu,r.tip].filter(Boolean).join(' · ')}})).join('')}</div>`:'<p class="empty">요청문을 만들어 Claude에게 보내고, 답을 붙여 넣으면 여기에 목록으로 보여요. Claude가 웹에서 최신 정보를 찾아 줘요.</p>'}</div></div>`;
+ $('#spC').onchange=e=>{spotCity[t.id]=e.target.value;renderSpots()};
+ el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const o=SP[+b.dataset.w];const has=t.wish.some(w=>w.key===o.key);t.wish=has?t.wish.filter(w=>w.key!==o.key):[...t.wish,{key:o.key,n:o.n,chip:o.chip,sub:o.sub,d:o.d,more:o.more,gq:o.gq,nq:o.nq,plan:o.plan}];save(t);toast(has?'찜을 뺐어요':'가고 싶어요에 담았어요')});
+ el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const o=SP[+b.dataset.p];const D=days(t);itemDlg(D.includes(today())?today():D[0]||today(),null,{...o.plan,time:''})});
+ $('#rcF').onsubmit=ev=>{ev.preventDefault();const ks=[...el.querySelectorAll('#rcK input:checked')].map(i=>i.value);const have=Object.values(t.days||{}).flat().map(x=>x.title).slice(0,40).join(', ');
+  $('#rcP').value=`당신은 한국인 여행자를 돕는 현지 가이드입니다. 웹 검색으로 최신 정보를 확인해서 ${cname}${c?' ('+c.en+', '+TB.ctryName(c.cc)+')':''}의 ${ks.join('·')||'맛집'} 10~15곳을 추천해 주세요.
+여행 기간: ${t.start} ~ ${t.end}, 인원 ${t.members.length}명
+조건: ${$('#rcM').value||'없음'}
+이미 일정에 있는 곳(겹치지 않게): ${have||'없음'}
+- 지금 영업 중인지, 폐업·이전하지 않았는지 꼭 확인하세요. 확인하지 못한 영업시간·가격은 비워 두세요.
+- 한국인에게 인기 있는 곳과 현지인이 많이 가는 곳을 섞어 주세요.
+JSON 하나만 답하세요. 형식: {"places":[{"name":"이름(현지 표기 병기)","kind":"맛집|카페|관광지|야경|쇼핑|체험","area":"동네","desc":"한 줄 설명","menu":"대표 메뉴(맛집·카페만)","price":"1인 예상 비용","hours":"영업시간(확인한 경우만)","tip":"예약·웨이팅 팁"}]}`;
+  $('#rcS').style.display='block'};
+ $('#rcCp').onclick=async()=>{try{await navigator.clipboard.writeText($('#rcP').value);toast('요청문을 복사했어요. Claude에 붙여 넣으세요')}catch(e){$('#rcP').select();toast('요청문을 길게 눌러 복사하세요')}};
+ $('#rcL').onclick=()=>{try{const m=$('#rcA').value.match(/\{[\s\S]*\}/);const r=JSON.parse(m[0]);if(!Array.isArray(r.places))throw 0;const S=v=>String(v??'').slice(0,160);
+  t.recs={city:ckey,at:today(),list:r.places.filter(p=>p&&p.name).slice(0,30).map(p=>({name:S(p.name).slice(0,80),kind:S(p.kind).slice(0,10),area:S(p.area).slice(0,40),desc:S(p.desc),menu:S(p.menu),price:S(p.price).slice(0,40),hours:S(p.hours).slice(0,60),tip:S(p.tip)}))};save(t);toast(t.recs.list.length+'곳을 불러왔어요')}
+  catch(e){toast('답에서 목록을 찾지 못했어요. Claude 답을 전부 붙여 넣어 주세요')}}}
+
+/* ---------- 이미 짠 일정 가져오기 ---------- */
+function importDlg(){const t=T();if(!t)return;let items=[];const D=days(t);
+ openDlg('이미 짠 일정 가져오기',`<p class="note" style="margin-top:0">엑셀(.xlsx)·CSV 파일을 고르거나, 엑셀 표·카톡·메모에 적어 둔 일정을 복사해 붙여 넣으세요. 날짜·시간·할 일·장소·메모를 알아서 찾아요.</p>
+ <label class="l">파일 고르기<input type="file" id="imF" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt,text/csv,text/plain"></label>
+ <label class="l">또는 붙여넣기<textarea id="imT" style="min-height:140px" placeholder="예)&#10;1일차 12/30&#10;10:30 간사이공항 도착&#10;13:00 호텔 체크인 @ 난바&#10;2일차&#10;오전 9시 오사카성 (천수각 입장권)"></textarea></label>
+ <div id="imP"></div>`,
+ f=>{const rows=[...f.querySelectorAll('#imP tr[data-i]')];let n=0;const repl=f.querySelector('#imR')?.checked;const picked=rows.filter(r=>r.querySelector('.imOk').checked);if(!picked.length){toast('넣을 일정이 없어요');return false}
+  const ds2=new Set(picked.map(r=>r.querySelector('.imD').value));if(repl)ds2.forEach(d=>t.days[d]=[]);
+  for(const r of picked){const x=items[+r.dataset.i];const d=r.querySelector('.imD').value;(t.days[d]=t.days[d]||[]).push({id:uid(),time:r.querySelector('.imTm').value,title:r.querySelector('.imTi').value.trim()||x.title,place:x.place,note:x.note});n++}
+  if(f.querySelector('#imX')?.checked){const all=[...ds2].sort();if(all[0]<t.start)t.start=all[0];if(all[all.length-1]>t.end)t.end=all[all.length-1]}
+  save(t);toast(n+'개 일정을 넣었어요')});
+ const F=$('#dlgF');const show=()=>{const P=F.querySelector('#imP');if(!items.length){P.innerHTML=F.querySelector('#imT').value.trim()?'<p class="note">일정을 찾지 못했어요. 한 줄에 일정 하나씩, 시간이 있으면 앞에 적어 주세요.</p>':'';return}
+  const out=items.some(x=>x.date&&!D.includes(x.date));const noDate=items.every(x=>!x.date);
+  const opts=x=>{const ks=[...new Set([...D,...(x.date?[x.date]:[])])].sort();return ks.map(k=>`<option value="${k}"${k===(x.date||D[0])?' selected':''}>${D.includes(k)?(D.indexOf(k)+1)+'일차 ':''}${fmtD(k)}${D.includes(k)?'':' (기간 밖)'}</option>`).join('')};
+  P.innerHTML=`<p style="margin:12px 0 6px"><b>미리보기 ${items.length}개</b> <span class="note">날짜·시간·이름을 고칠 수 있어요. 빼려면 체크를 끄세요.</span></p>${noDate?'<p class="note">날짜를 찾지 못해 첫날로 넣었어요. 아래에서 날짜를 골라 주세요.</p>':''}
+  <div class="scroll" style="max-height:42vh;overflow:auto"><table class="imtbl"><tbody>${items.map((x,i)=>`<tr data-i="${i}"><td><input type="checkbox" class="imOk" checked aria-label="넣기"></td><td><select class="imD" aria-label="날짜">${opts(x)}</select></td><td><input type="time" class="imTm" value="${esc(x.time)}" aria-label="시간"></td><td><input class="imTi" value="${esc(x.title)}" aria-label="할 일">${x.place||x.note?`<div class="note">${esc([x.place,x.note].filter(Boolean).join(' · '))}</div>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="picks" style="margin-top:10px"><label><input type="checkbox" id="imR">같은 날 기존 일정은 지우고 넣기</label>${out?'<label><input type="checkbox" id="imX" checked>여행 날짜를 가져온 일정에 맞춰 늘리기</label>':''}</div>`};
+ let tmr;F.querySelector('#imT').oninput=e=>{clearTimeout(tmr);tmr=setTimeout(()=>{items=TB.parseAny(e.target.value,t);show()},250)};
+ F.querySelector('#imF').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const d=await TB.readFile(file);items=TB.parseAny(d,t);if(typeof d==='string')F.querySelector('#imT').value=d;show();if(!items.length)toast('파일에서 일정을 찾지 못했어요')}catch(x){toast(navigator.onLine?'파일을 읽지 못했어요. .xlsx나 .csv 파일인지 확인해 주세요':'엑셀 파일을 처음 열 때는 인터넷이 필요해요')}}}
+
+/* ---------- 예전 여행 정리·환율 자동 갱신 ---------- */
+function migrate(){let ch=false;for(const t of Object.values(trips)){if(!t.base){t.base='KRW';ch=true}if(!Array.isArray(t.cc)){t.cc=[];const c=TB.findCity(t.dest);if(c){t.cc=[c.cc];t.city=c.id;t.loc={lat:c.lat,lon:c.lon}}ch=true}
+ for(const e of t.ex||[])if(e.cur==='FX'&&!e.rate&&t.fx?.rate){e.rate=t.fx.rate;e.code=t.fx.code;ch=true}}if(ch)localSave()}
+const fxTried={};function autoFx(t){if(!t||!t.fx?.code||t.fx.manual||fxTried[t.id]||!navigator.onLine)return;if(t.end<today()&&t.fx.rate)return;fxTried[t.id]=1;if(t.fx.t&&Date.now()-t.fx.t<6*36e5&&t.fx.rate)return;
+ TB.fxRate(t.fx.code,baseOf(t)).then(r=>{const v=TB.fxRound(r.rate);if(trips[t.id]!==t)return;t.fx={...t.fx,rate:v,at:r.upd,t:Date.now()};save(t)}).catch(()=>{})}
 
 /* ---------- 대표 사진 + 움직이는 스티커 ---------- */
 const idb={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{try{const r=indexedDB.open('tripbook',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))},
@@ -569,14 +781,15 @@ $('#decoBtn').onclick=openDeco;
 const withImg=t=>imgs[t.id]?{...t,coverData:imgs[t.id]}:t;
 
 /* ---------- routing & render ---------- */
-const TABS=['plan','ledger','settle','ai','export'];
-function route(){const h=location.hash.slice(1);const k=TABS.includes(h)?h:'plan';document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===k));TABS.forEach(x=>$('#s-'+x).classList.toggle('on',x===k))}
-window.addEventListener('hashchange',route);
+const TABS=['plan','ledger','settle','info','spots','ai','export'];
+const isHome=()=>{const h=location.hash.slice(1);return !h||h==='home'||!TABS.includes(h)};
+function route(){const h=location.hash.slice(1);const home=isHome();const k=home?'home':h;document.body.classList.toggle('home',home);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===k));['home',...TABS].forEach(x=>$('#s-'+x).classList.toggle('on',x===k));if(home)renderHome()}
+window.addEventListener('hashchange',()=>{route();if(!isHome())window.scrollTo({top:Math.min(window.scrollY,$('#tabs').offsetTop)})});
 function render(){if(cur&&!trips[cur])cur=null;if(!cur)cur=(()=>{try{const c=localStorage.getItem('tripbook.cur');return trips[c]?c:null}catch(e){return null}})()||Object.values(trips).sort((a,b)=>String(b.start).localeCompare(String(a.start)))[0]?.id||null;
- renderPass();coverMount();renderPlan();renderLedger();renderSettle();renderAI();renderExport()}
+ BASE=baseOf(T());renderPass();coverMount();renderPlan();renderLedger();renderSettle();renderInfo();renderSpots();renderAI();renderExport();if(isHome())renderHome();autoFx(T())}
 
 /* ---------- boot ---------- */
-trips=localLoad();route();render();loadImgs().then(render);
+trips=localLoad();migrate();route();render();loadImgs().then(render);
 try{navigator.storage?.persist?.()}catch(e){}
 let bip=null;const ib=$('#instBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;ib.style.display=''});
