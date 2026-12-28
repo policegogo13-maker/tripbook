@@ -176,6 +176,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--panel)}
     <span style="background:#fff;color:#1f4fbf;font-weight:800;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap">주희 프로젝트</span>
     <select id="tripSel" aria-label="여행 선택"></select>
     <span class="sp"></span>
+    <button class="ghost" id="instBtn" style="display:none;background:#fff;color:#1f4fbf;font-weight:800;border-color:#fff">앱으로 설치</button>
     <button class="ghost" id="newTrip">+ 새 여행</button>
     <button class="ghost" id="decoBtn">사진 꾸미기</button>
     <button class="ghost" id="editTrip">여행 정보 수정</button>
@@ -577,6 +578,10 @@ function render(){if(cur&&!trips[cur])cur=null;if(!cur)cur=(()=>{try{const c=loc
 /* ---------- boot ---------- */
 trips=localLoad();route();render();loadImgs().then(render);
 try{navigator.storage?.persist?.()}catch(e){}
+let bip=null;const ib=$('#instBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;ib.style.display=''});
+window.addEventListener('appinstalled',()=>{bip=null;ib.style.display='none';toast('설치했어요. 홈 화면의 여행가계부 아이콘으로 여세요')});
+ib.onclick=async()=>{if(!bip)return;bip.prompt();try{const r=await bip.userChoice;if(r.outcome==='accepted')ib.style.display='none'}catch(e){}bip=null};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

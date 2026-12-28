@@ -3,6 +3,7 @@
   "short_name": "여행가계부",
   "description": "여행 일정, 가계부, 1/n 정산",
   "lang": "ko",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
