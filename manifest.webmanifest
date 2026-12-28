@@ -1,0 +1,16 @@
+{
+  "name": "여행가계부",
+  "short_name": "여행가계부",
+  "description": "여행 일정, 가계부, 1/n 정산",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f4fbf",
+  "theme_color": "#1f4fbf",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
