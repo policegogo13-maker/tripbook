@@ -486,10 +486,11 @@ body:not([data-tab=plan]):not([data-tab=ledger]) .pass .total{font-size:24px}
  <div class="acts" style="margin-top:16px"><button type="button" class="btn sm red" id="dDelImg">사진 빼기</button><button type="button" class="btn sm" id="dPng">이미지로 저장</button><span class="sp"></span><button type="button" class="btn" id="dNo2">취소</button><button type="button" class="btn pri" id="dOk">완료</button></div>
 </div></div>
 <div class="ov" id="menu"><div class="sheet" role="dialog" aria-modal="true" aria-label="메뉴">
- <div class="mh"><span class="jchip">주희 프로젝트</span><b>여행가계부</b><span class="sp"></span><button type="button" class="icon" id="mClose" aria-label="닫기">✕</button></div>
+ <div class="mh"><span class="jchip">주희 프로젝트</span><b>여행가계부</b> <span class="note" id="appVer"></span><span class="sp"></span><button type="button" class="icon" id="mClose" aria-label="닫기">✕</button></div>
  <div class="mg">
   <a href="#spots"><span class="e">📍</span>가볼 곳·맛집</a><a href="#ai"><span class="e">✨</span>일정 추천</a><a href="#export"><span class="e">📤</span>내보내기·백업</a><a href="#home"><span class="e">🌍</span>여행 지도</a>
   <button type="button" id="newTrip"><span class="e">✈️</span>새 여행</button><button type="button" id="editTrip"><span class="e">✏️</span>여행 정보 수정</button><button type="button" id="decoBtn"><span class="e">🖼️</span>사진 꾸미기</button><button type="button" id="themeBtn"><span class="e">🎨</span>테마</button>
+  <button type="button" id="upBtn"><span class="e">🔄</span>업데이트 확인</button>
  </div></div></div>
 <button type="button" class="fab" id="fab" aria-label="추가">+</button>
 <div id="toast" role="status"></div>
@@ -1048,7 +1049,23 @@ let bip=null;const ib=$('#instBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(window.TripbookAndroid)return;bip=e;ib.style.display=''});
 window.addEventListener('appinstalled',()=>{bip=null;ib.style.display='none';toast('설치했어요. 홈 화면의 여행가계부 아이콘으로 여세요')});
 ib.onclick=async()=>{if(!bip)return;bip.prompt();try{const r=await bip.userChoice;if(r.outcome==='accepted')ib.style.display='none'}catch(e){}bip=null};
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- 자동 업데이트: 열 때·다시 볼 때·30분마다 새 버전을 확인하고, 있으면 바로 새로고침 ---------- */
+const APPV='tripbook-v11';let upBusy=false;
+const busyNow=()=>$('#ov').classList.contains('on')||$('#deco').classList.contains('on')||$('#menu').classList.contains('on')||document.activeElement?.matches?.('input,textarea,select');
+let upLast=0;async function checkUpdate(manual){upLast=Date.now();if(upBusy||location.protocol==='file:'||!navigator.onLine){if(manual)toast(navigator.onLine?'확인할 수 없어요':'인터넷이 연결되면 확인할 수 있어요');return}upBusy=true;
+ try{const r=await fetch('sw.js?'+Date.now(),{cache:'no-store'});const m=/V='([^']+)'/.exec(await r.text());const nv=m&&m[1];
+  if(nv&&nv!==APPV){const reg=await navigator.serviceWorker?.getRegistration?.();try{await reg?.update()}catch(e){}
+   if(!manual&&busyNow()){toast('새 버전이 있어요. 메뉴 → 업데이트 확인을 누르세요');upBusy=false;return}
+   toast('새 버전으로 바꾸는 중…');setTimeout(()=>location.reload(),400);return}
+  if(manual)toast('최신 버전이에요 ('+APPV.replace('tripbook-','')+')')}catch(e){if(manual)toast('확인할 수 없어요. 잠시 후 다시 시도하세요')}upBusy=false}
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').then(reg=>reg.update().catch(()=>{})).catch(()=>{});
+setTimeout(()=>checkUpdate(),1500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+window.addEventListener('focus',()=>checkUpdate());window.addEventListener('online',()=>checkUpdate());
+setInterval(()=>{if(document.visibilityState==='visible')checkUpdate()},30*60*1000);
+/* 안드로이드 앱이 뒤에 있다가 다시 열릴 때를 위해: 마지막 확인 뒤 10분 넘게 지나 화면을 만지면 확인 */
+document.addEventListener('pointerdown',()=>{if(Date.now()-upLast>10*60*1000)checkUpdate()},{passive:true});
+$('#upBtn').onclick=()=>checkUpdate(true);$('#appVer').textContent=APPV.replace('tripbook-','');
 }
 </script>
 </body>
