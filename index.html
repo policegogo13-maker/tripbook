@@ -319,9 +319,61 @@ body[data-tab=plan] .fab,body[data-tab=ledger] .fab{display:grid}
  .pass{padding:16px 16px}.pass .cover{margin:-16px -16px 14px}
 }
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
+
+/* ===== 시작 화면: 비행기 창밖 + 여행 우표 ===== */
+#splash{position:fixed;inset:0;z-index:100;overflow:hidden;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 38%,#fbf6ee 0%,#efe6d8 55%,#e2d6c4 100%);color:#2b2a33;transition:opacity .6s ease,visibility .6s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#splash.out{opacity:0;visibility:hidden}
+#splash .cab{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(120,100,70,.05) 46px 48px)}
+.pw{position:relative;width:min(58vw,250px,34vh);aspect-ratio:.74;border-radius:46% / 38%;background:linear-gradient(160deg,#ffffff,#d9d3ca);padding:14px;box-shadow:0 18px 40px rgba(80,60,30,.22),inset 0 -6px 14px rgba(0,0,0,.08);z-index:2}
+.pw .in{position:relative;width:100%;height:100%;border-radius:46% / 38%;overflow:hidden;background:linear-gradient(180deg,#3f7fd6 0%,#8ab8ee 45%,#ffd9b5 78%,#ffc8a0 100%);box-shadow:inset 0 0 0 5px #cfc8bd,inset 0 8px 22px rgba(0,0,0,.35)}
+.pw .sun{position:absolute;left:62%;top:58%;width:46px;height:46px;border-radius:50%;background:#fff3cf;box-shadow:0 0 40px 18px rgba(255,236,190,.8)}
+.pw .cl{position:absolute;height:26px;border-radius:30px;background:#fff;filter:blur(1.5px);opacity:.95;animation:cloud linear infinite}
+.pw .cl:before,.pw .cl:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.pw .cl:before{width:44%;height:180%;left:14%;bottom:20%}.pw .cl:after{width:34%;height:150%;right:16%;bottom:24%}
+.pw .sea{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,#f3c8a6,#e7a887)}
+.pw .wing{position:absolute;left:-8%;bottom:6%;width:78%;height:30%;background:linear-gradient(170deg,#f4f6fa,#b9c0cc);clip-path:polygon(0 58%,100% 92%,100% 100%,0 100%);}
+.pw .wing:after{content:"";position:absolute;right:2%;bottom:6%;width:7px;height:7px;border-radius:50%;background:#ff5252;box-shadow:0 0 8px 3px rgba(255,80,80,.7);animation:blink 1.2s steps(1) infinite}
+.pw .shade{position:absolute;inset:0;background:linear-gradient(180deg,#f1ece4,#ddd5c8);border-bottom:6px solid #c9c0b2;animation:shade 1.4s cubic-bezier(.6,.05,.25,1) .25s forwards;z-index:3}
+.pw .shade:after{content:"";position:absolute;left:38%;right:38%;bottom:8px;height:6px;border-radius:6px;background:#b8ae9f}
+.pw .glare{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.35) 0 18%,transparent 30%);z-index:2;pointer-events:none}
+@keyframes shade{to{transform:translateY(-102%)}}
+@keyframes cloud{from{transform:translateX(130%)}to{transform:translateX(-260%)}}
+@keyframes blink{50%{opacity:.15}}
+.stp{position:absolute;width:min(25vw,112px,14.5vh);filter:drop-shadow(0 6px 10px rgba(80,60,30,.22));opacity:0;animation:stamp .55s cubic-bezier(.2,1.4,.4,1) forwards;z-index:3}
+.stp svg{display:block;width:100%;height:auto}
+@keyframes stamp{from{opacity:0;transform:translateY(-24px) rotate(var(--r)) scale(1.25)}to{opacity:1;transform:rotate(var(--r)) scale(1)}}
+.pmk{position:absolute;width:min(30vw,130px);z-index:4;opacity:0;animation:pmk .35s ease-out forwards;pointer-events:none}
+@keyframes pmk{from{opacity:0;transform:scale(1.5) rotate(-14deg)}to{opacity:.9;transform:scale(1) rotate(-14deg)}}
+.spt{position:absolute;left:0;right:0;bottom:max(7vh,44px);text-align:center;z-index:5;opacity:0;animation:fadeUp .6s ease 1.3s forwards}
+.spt small{display:block;font-size:13px;font-weight:700;color:#8a7a62;letter-spacing:.12em}
+.spt b{display:block;font-size:30px;font-weight:900;letter-spacing:-.02em;color:#2b2a33}
+.spt span{display:block;font-size:13px;color:#8a7a62;margin-top:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pw .cl,.pw .wing:after{animation:none}.pw .shade{animation-duration:.01s}.stp,.pmk,.spt{animation-duration:.01s;animation-delay:0s!important}}
 </style>
 </head>
 <body>
+<div id="splash" role="img" aria-label="여행가계부 시작 화면"><div class="cab"></div>
+ <div class="pw"><div class="in"><div class="sun"></div>
+  <i class="cl" style="width:90px;top:22%;animation-duration:9s"></i><i class="cl" style="width:60px;top:44%;animation-duration:6.5s;animation-delay:-3s"></i><i class="cl" style="width:110px;top:64%;animation-duration:11s;animation-delay:-6s"></i><i class="cl" style="width:50px;top:12%;animation-duration:7.5s;animation-delay:-1.5s;opacity:.7"></i>
+  <div class="sea"></div><div class="wing"></div><div class="glare"></div><div class="shade"></div></div></div>
+ <div id="spStamps"></div>
+ <div class="spt"><small>주희의 여행</small><b>여행가계부</b><span>창밖으로, 다음 여행</span></div>
+</div>
+<script>
+/* 시작 화면: 앱을 열 때마다 한 번. 누르면 바로 넘어갑니다 */
+(function(){const sp=document.getElementById('splash');let shown=false;try{shown=sessionStorage.getItem('tripbook.splash')==='1';sessionStorage.setItem('tripbook.splash','1')}catch(e){}
+ if(shown||location.hash.length>1&&!/^#home$/.test(location.hash)){sp.remove();return}
+ const T=window.THEME;const st=[['sakura','JP','일본',500,'6%','9%',-9],['europe','FR','프랑스',800,'68%','6%',8],['tropic','US','하와이',650,'3%','56%',7],['autumn','KR','대한민국',430,'71%','52%',-7],['snow','JP','시라카와고',900,'37%','62%',4]];
+ const perf=(w,h,r,g)=>{let c='';for(let x=g;x<w;x+=g)c+=`<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${h}" r="${r}"/>`;for(let y=g;y<h;y+=g)c+=`<circle cx="0" cy="${y}" r="${r}"/><circle cx="${w}" cy="${y}" r="${r}"/>`;return c};
+ const stamp=(k,cc,name,val,i)=>{const art=T.SC[k]('sp'+i).replace('<svg class="scene"','<svg x="9" y="9" width="102" height="100"');
+  return `<svg viewBox="0 0 120 150"><defs><mask id="spm${i}"><rect width="120" height="150" fill="#fff"/><g fill="#000">${perf(120,150,4.2,10)}</g></mask></defs><g mask="url(#spm${i})"><rect width="120" height="150" fill="#fffdf8"/>${art}<rect x="9" y="9" width="102" height="100" fill="none" stroke="rgba(0,0,0,.12)"/>
+  <text x="11" y="128" font-size="12" font-weight="900" fill="#2b2a33" font-family="Noto Sans KR,sans-serif">${name}</text><text x="11" y="142" font-size="8" font-weight="700" fill="#8a7a62" font-family="Noto Sans KR,sans-serif" letter-spacing="1">${cc} · AIR MAIL</text><text x="110" y="141" text-anchor="end" font-size="15" font-weight="900" fill="${T.PAL[k].accent}" font-family="Noto Sans KR,sans-serif">${val}</text></g></svg>`};
+ const pm=`<svg viewBox="0 0 140 90"><g fill="none" stroke="#3a4670" stroke-width="2.2" opacity=".75"><circle cx="45" cy="45" r="38"/><circle cx="45" cy="45" r="30" stroke-width="1.2"/><path d="M88 22q8-6 16 0t16 0 16 0M88 37q8-6 16 0t16 0 16 0M88 52q8-6 16 0t16 0 16 0M88 67q8-6 16 0t16 0 16 0"/></g><g fill="#3a4670" opacity=".8" font-family="Noto Sans KR,sans-serif" text-anchor="middle"><text x="45" y="38" font-size="9" font-weight="900" letter-spacing="1">TRIPBOOK</text><text x="45" y="53" font-size="10" font-weight="900">${new Date().getFullYear()}.${new Date().getMonth()+1}.${new Date().getDate()}</text><text x="45" y="64" font-size="6.5" font-weight="700">여행가계부</text></g></svg>`;
+ if(T)document.getElementById('spStamps').innerHTML=st.map(([k,cc,n,v,x,y,r],i)=>`<div class="stp" style="left:${x};top:${y};--r:${r}deg;animation-delay:${.55+i*.14}s">${stamp(k,cc,n,v,i)}</div>`).join('')+`<div class="pmk" style="left:58%;top:22%;animation-delay:1.35s">${pm}</div>`;
+ let done=false;const end=()=>{if(done)return;done=true;sp.classList.add('out');setTimeout(()=>sp.remove(),700)};
+ sp.addEventListener('click',end);if(!/splash-hold/.test(location.search))setTimeout(end,matchMedia('(prefers-reduced-motion: reduce)').matches?900:3000)})();
+</script>
 <header class="hero" id="hero">
   <div id="hScene"></div>
   <div class="hbar">
