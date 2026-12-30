@@ -445,6 +445,7 @@ function ics(t){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//tripbook//KO
   L.push('SUMMARY:'+e(x.title),'LOCATION:'+e(x.place),'DESCRIPTION:'+e((t.name)+(x.note?' - '+x.note:'')),'END:VEVENT')}));L.push('END:VCALENDAR');return L.join('\r\n')}
 function planText(t){return `[${t.name}] ${t.start} ~ ${t.end}\n`+days(t).map((d,i)=>`\n${i+1}일차 ${fmtD(d)}\n`+((t.days[d]||[]).slice().sort((a,b)=>String(a.time).localeCompare(String(b.time))).map(x=>`· ${x.time} ${x.title}${x.place?' ('+x.place+')':''}`).join('\n')||'· 일정 없음')).join('\n')}
 async function give(name,data){const type=name.endsWith('.csv')?'text/csv':name.endsWith('.ics')?'text/calendar':name.endsWith('.json')?'application/json':name.endsWith('.png')?'image/png':'text/plain';
+ if(window.TripbookAndroid){/* 안드로이드 앱: 다운로드 폴더에 저장하고 공유 창 열기 */try{const buf=data instanceof Blob?new Uint8Array(await data.arrayBuffer()):new TextEncoder().encode(String(data));let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));TripbookAndroid.saveFile(name,type,btoa(bin));return}catch(e){}}
  const file=new File([data],name,{type});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('저장했어요: '+name)}catch(e){copy(data,name)}}
@@ -551,7 +552,7 @@ function renderHome(){const el=$('#s-home');const L=Object.values(trips).sort((a
  <div id="hPick" style="margin-top:14px">${sel?`<div class="panel"><div class="acts" style="justify-content:flex-start;align-items:center"><b style="font-size:18px">${selHead}</b><span class="sp"></span><button class="btn sm" id="hClr">닫기</button></div>${selIds.length?`<div class="tcards" style="margin-top:10px">${selIds.map(id=>tcard(trips[id])).join('')}</div>`:`<p class="empty">아직 이 나라 여행이 없어요.</p>`}${sel.cc?`<button class="btn pri" id="hNew" style="margin-top:10px">+ ${esc(TB.ctryName(sel.cc))} 여행 만들기</button>`:''}</div>`:''}</div>
  <h2 style="margin-top:26px">여행 목록</h2>
  ${L.length?`<div class="tcards">${L.map(tcard).join('')}</div>`:`<p class="empty">아직 여행이 없어요.</p>`}
- <div class="acts" style="justify-content:flex-start;margin-top:14px"><button class="btn pri" id="hAdd">+ 새 여행 만들기</button>${L.length?'':'<button class="btn" id="hEx">예시 여행 불러오기</button>'}</div>`;
+ <div class="acts" style="justify-content:flex-start;margin-top:14px"><button class="btn pri" id="hAdd">+ 새 여행 만들기</button>${L.length?'':'<button class="btn" id="hEx">예시 여행 불러오기</button>'}</div>${!window.TripbookAndroid&&/Android/i.test(navigator.userAgent)&&!matchMedia('(display-mode: standalone)').matches?'<p class="note" style="margin-top:18px">📱 안드로이드 폰이면 <a href="tripbook.apk" download>여행가계부 앱(APK) 받기</a> — 받은 파일을 눌러 설치하세요. 여기 기록은 앱으로 자동으로 넘어가지 않으니 내보내기 → 모든 여행 백업을 먼저 받아 두세요.</p>':''}`;
  const svg=$('#hSvg');homePan=TB.mapPan(svg,({target})=>{const p=target?.closest?.('[data-pin]');if(p){const ids=groups[p.dataset.pin].ids;if(ids.length===1)return go(ids[0]);homeSel={pin:p.dataset.pin};return renderHome()}
   const c=target?.closest?.('[data-cc]')?.dataset.cc;if(c){const ids=L.filter(t=>(t.cc||[]).includes(c)).map(t=>t.id);if(ids.length===1&&homeSel?.cc!==c){homeSel={cc:c};renderHome();return}homeSel={cc:c};renderHome()}},()=>{pinScale(svg)();const v=svg.viewBox.baseVal;homeVB=[v.x,v.y,v.width,v.height]});
  if(homeVB)homePan.set(...homeVB);else{const b=TB.fitBox(svg,Object.keys(fill),pins);homePan.set(...(b&&L.length?b:TB.REGION['전체']))}
@@ -791,8 +792,10 @@ function render(){if(cur&&!trips[cur])cur=null;if(!cur)cur=(()=>{try{const c=loc
 /* ---------- boot ---------- */
 trips=localLoad();migrate();route();render();loadImgs().then(render);
 try{navigator.storage?.persist?.()}catch(e){}
+/* 안드로이드 앱(APK) 안: 복사는 앱 기능으로, 설치 버튼은 숨김 */
+if(window.TripbookAndroid){try{const w=t=>{TripbookAndroid.copy(String(t));return Promise.resolve()};if(navigator.clipboard)navigator.clipboard.writeText=w;else Object.defineProperty(navigator,'clipboard',{value:{writeText:w}})}catch(e){}}
 let bip=null;const ib=$('#instBtn');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;ib.style.display=''});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(window.TripbookAndroid)return;bip=e;ib.style.display=''});
 window.addEventListener('appinstalled',()=>{bip=null;ib.style.display='none';toast('설치했어요. 홈 화면의 여행가계부 아이콘으로 여세요')});
 ib.onclick=async()=>{if(!bip)return;bip.prompt();try{const r=await bip.userChoice;if(r.outcome==='accepted')ib.style.display='none'}catch(e){}bip=null};
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});

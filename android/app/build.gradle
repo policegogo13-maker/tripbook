@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.joohee.tripbook'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.joohee.tripbook'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        // 서명 키는 저장소에 올리지 않습니다. 같은 키로 서명해야 덮어서 업데이트됩니다.
+        // android/app/tripbook.keystore 를 두고, 비밀번호는 환경 변수 TRIPBOOK_KS_PASS 로 줍니다.
+        app { storeFile file('tripbook.keystore'); storePassword System.getenv('TRIPBOOK_KS_PASS') ?: ''; keyAlias 'tripbook'; keyPassword System.getenv('TRIPBOOK_KS_PASS') ?: '' }
+    }
+    buildTypes {
+        release { minifyEnabled false; if (file('tripbook.keystore').exists()) signingConfig signingConfigs.app }
+        debug { }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

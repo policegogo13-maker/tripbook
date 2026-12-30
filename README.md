@@ -24,6 +24,7 @@
 
 - **아이폰**: Safari에서 앱 주소 열기 → 공유 버튼 → '홈 화면에 추가'
 - **안드로이드**: Chrome에서 앱 주소 열기 → ⋮ 메뉴 → '앱 설치' 또는 '홈 화면에 추가'
+- **안드로이드 APK**: [tripbook.apk](https://policegogo13-maker.github.io/tripbook/tripbook.apk)를 받아 설치합니다. 앱 안에서 위 주소를 열기 때문에 웹앱을 고치면 APK를 다시 설치하지 않아도 새 버전이 들어옵니다. 내보내기 파일은 다운로드/여행가계부 폴더에 저장되고 공유 창이 열립니다. 기록은 Chrome과 따로 저장되니 백업 파일로 옮기세요.
 
 ## 파일 구성
 
@@ -37,8 +38,10 @@
 | `manifest.webmanifest` | 앱 이름·아이콘 등 설치 정보 |
 | `sw.js` | 오프라인에서도 열리게 하는 서비스 워커 |
 | `icon-*.png`, `apple-touch-icon.png` | 앱 아이콘 |
+| `android/` | 안드로이드 앱(APK) 소스. `cd android && ./gradlew :app:assembleRelease` 로 빌드하고, 나온 APK를 `tripbook.apk`로 복사합니다. 서명 키(`app/tripbook.keystore`)는 저장소에 올리지 않습니다. 다른 키로 서명하면 덮어서 업데이트가 안 되니 키를 따로 보관하세요. |
+| `tripbook.apk` | 받아서 설치하는 안드로이드 앱 |
 
-앱을 고친 뒤에는 `sw.js`의 `V='tripbook-v6'` 숫자를 올려야 폰에 새 버전이 확실히 반영됩니다.
+앱을 고친 뒤에는 `sw.js`의 `V='tripbook-v7'` 숫자를 올려야 폰에 새 버전이 확실히 반영됩니다.
 
 
 비자·입국 조건, 명소 정보는 바뀔 수 있으니 출발 전에 외교부 해외안전여행(0404.go.kr)과 각 장소 공식 정보를 확인하세요.
