@@ -364,7 +364,7 @@ body[data-tab=plan] .fab,body[data-tab=ledger] .fab{display:grid}
 /* 시작 화면: 앱을 열 때마다 한 번. 누르면 바로 넘어갑니다 */
 (function(){const sp=document.getElementById('splash');let shown=false;try{shown=sessionStorage.getItem('tripbook.splash')==='1';sessionStorage.setItem('tripbook.splash','1')}catch(e){}
  if(shown||location.hash.length>1&&!/^#home$/.test(location.hash)){sp.remove();return}
- const T=window.THEME;const st=[['sakura','JP','일본',500,'6%','9%',-9],['europe','FR','프랑스',800,'68%','6%',8],['tropic','US','하와이',650,'3%','56%',7],['autumn','KR','대한민국',430,'71%','52%',-7],['snow','JP','시라카와고',900,'37%','62%',4]];
+ const T=window.THEME;const st=[['sakura','JP','일본',500,'6%','9%',-9],['europe','FR','프랑스',800,'68%','6%',8],['tropic','US','하와이',650,'3%','56%',7],['autumn','KR','대한민국',430,'71%','52%',-7],['snow','JP','시라카와고',900,'37%','min(62%,calc(100% - 15vh - 168px))',4]];
  const perf=(w,h,r,g)=>{let c='';for(let x=g;x<w;x+=g)c+=`<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${h}" r="${r}"/>`;for(let y=g;y<h;y+=g)c+=`<circle cx="0" cy="${y}" r="${r}"/><circle cx="${w}" cy="${y}" r="${r}"/>`;return c};
  const stamp=(k,cc,name,val,i)=>{const art=T.SC[k]('sp'+i).replace('<svg class="scene"','<svg x="9" y="9" width="102" height="100"');
   return `<svg viewBox="0 0 120 150"><defs><mask id="spm${i}"><rect width="120" height="150" fill="#fff"/><g fill="#000">${perf(120,150,4.2,10)}</g></mask></defs><g mask="url(#spm${i})"><rect width="120" height="150" fill="#fffdf8"/>${art}<rect x="9" y="9" width="102" height="100" fill="none" stroke="rgba(0,0,0,.12)"/>
