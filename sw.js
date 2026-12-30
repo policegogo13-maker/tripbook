@@ -1,5 +1,5 @@
-const V='tripbook-v11';
-const SHELL=['./','index.html','world.js','places.js','geo.js','theme.js','xlsx.mini.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const V='tripbook-v12';
+const SHELL=['./','index.html','world.js','places.js','geo.js','theme.js','globe.js','xlsx.mini.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
